@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b2a">
+<title>SkyBoss – Symulator linii lotniczej</title>
+<meta name="claude:search" content="Gra przeglądarkowa 2D: symulator własnej linii lotniczej. Gracz zakłada linię, kupuje samoloty, zatrudnia i szkoli pilotów, otwiera trasy między prawdziwymi lotniskami i obserwuje loty na ciemnej mapie świata, ogląda flotę w hangarze 3D i rozbudowuje lotniska w 3D. Ekonomiczna gra tycoon w stylu menedżera lotniczego.">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="mapwrap"><canvas id="map"></canvas></div>
+<div id="maptip"></div>
+
+<!-- ===== Górny pasek ===== -->
+<header id="topbar" class="hidden">
+  <div class="brand" id="tbBrand" title="Twoja linia: zapis, ustawienia, wygląd"><img id="tbLogo" alt=""><span class="gear">⚙</span><div><div id="tbName"></div><div id="tbMode" class="muted small"></div></div></div>
+  <div class="stat"><span class="lbl">Gotówka</span><span id="tbCash" class="big"></span></div>
+  <div class="stat"><span class="lbl">Zadowolenie klientów</span><span id="tbSat"></span></div>
+  <div class="stat"><span class="lbl">Reputacja</span><span id="tbRep"></span></div>
+  <div class="stat"><span class="lbl" id="tbDate">Czas</span><span id="tbTime" class="big"></span></div>
+  <div class="stat"><span class="lbl">Paliwo</span><span id="tbFuel"></span></div>
+  <div class="speeds" id="speeds"></div>
+</header>
+
+<!-- ===== Nawigacja ===== -->
+<nav id="nav" class="hidden"></nav>
+<aside id="panel" class="hidden"><div id="panelHead"><h2 id="panelTitle"></h2><button id="panelClose">✕</button></div><div id="panelBody"></div></aside>
+<div id="infobox" class="hidden"></div>
+<div id="ticker" class="hidden"><span id="tickerText"></span></div>
+<div id="toasts"></div>
+
+<!-- ===== Konsola ===== -->
+<button id="consoleBtn" title="Konsola (klawisz ~)">&gt;_</button>
+<div id="console" class="hidden">
+  <div id="consoleLog"></div>
+  <div class="row"><span>&gt;</span><input id="consoleInput" autocomplete="off" spellcheck="false" placeholder="wpisz komendę, np. /help"></div>
+</div>
+<div id="admin" class="hidden"></div>
+
+<!-- ===== Ekrany pełne (menu, kreator) ===== -->
+<div id="screen"></div>
+<div id="paper" class="hidden"></div>
+<div id="modal" class="hidden"><div class="modalbox"></div></div>
+
+<script src="js/lib/three.min.js"></script>
+<script src="js/data/worldmap.js"></script>
+<script src="js/data/countries.js"></script>
+<script src="js/data/airports.js"></script>
+<script src="js/data/aircraft.js"></script>
+<script src="js/data/icao.js"></script>
+<script src="js/data/runways.js"></script>
+<script src="js/data/logos.js"></script>
+<script src="js/util.js"></script>
+<script src="js/balance.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/planes.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+<script src="js/hubs.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/events.js"></script>
+<script src="js/livery.js"></script>
+<script src="js/3d/core3d.js"></script>
+<script src="js/3d/plane3d.js"></script>
+<script src="js/3d/hangar.js"></script>
+<script src="js/3d/hub3d.js"></script>
+<script src="js/save.js"></script>
+  <script src="js/cloud.js"></script>
+<script src="js/map.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/console.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/app.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Kraje: kod ISO -> nazwa (PL), region. Flagi generowane z kodu ISO. */
+window.COUNTRIES = {
+  PL:["Polska","Europa"], DE:["Niemcy","Europa"], GB:["Wielka Brytania","Europa"], FR:["Francja","Europa"],
+  ES:["Hiszpania","Europa"], IT:["Włochy","Europa"], NL:["Holandia","Europa"], BE:["Belgia","Europa"],
+  CH:["Szwajcaria","Europa"], AT:["Austria","Europa"], CZ:["Czechy","Europa"], SK:["Słowacja","Europa"],
+  HU:["Węgry","Europa"], RO:["Rumunia","Europa"], BG:["Bułgaria","Europa"], GR:["Grecja","Europa"],
+  PT:["Portugalia","Europa"], IE:["Irlandia","Europa"], DK:["Dania","Europa"], SE:["Szwecja","Europa"],
+  NO:["Norwegia","Europa"], FI:["Finlandia","Europa"], IS:["Islandia","Europa"], LT:["Litwa","Europa"],
+  LV:["Łotwa","Europa"], EE:["Estonia","Europa"], UA:["Ukraina","Europa"], HR:["Chorwacja","Europa"],
+  RS:["Serbia","Europa"], TR:["Turcja","Europa"], CY:["Cypr","Europa"], MT:["Malta","Europa"],
+  LU:["Luksemburg","Europa"], GE:["Gruzja","Azja"],
+  US:["Stany Zjednoczone","Ameryka Płn."], CA:["Kanada","Ameryka Płn."], MX:["Meksyk","Ameryka Płn."],
+  CU:["Kuba","Ameryka Płn."], DO:["Dominikana","Ameryka Płn."], PA:["Panama","Ameryka Płn."],
+  BR:["Brazylia","Ameryka Płd."], AR:["Argentyna","Ameryka Płd."], CL:["Chile","Ameryka Płd."],
+  CO:["Kolumbia","Ameryka Płd."], PE:["Peru","Ameryka Płd."],
+  AE:["Zjedn. Emiraty Arabskie","Bliski Wschód"], QA:["Katar","Bliski Wschód"], SA:["Arabia Saudyjska","Bliski Wschód"],
+  IL:["Izrael","Bliski Wschód"], JO:["Jordania","Bliski Wschód"], EG:["Egipt","Afryka"], MA:["Maroko","Afryka"],
+  TN:["Tunezja","Afryka"], ZA:["RPA","Afryka"], KE:["Kenia","Afryka"], ET:["Etiopia","Afryka"],
+  NG:["Nigeria","Afryka"], TZ:["Tanzania","Afryka"], MU:["Mauritius","Afryka"],
+  CN:["Chiny","Azja"], JP:["Japonia","Azja"], KR:["Korea Płd.","Azja"], IN:["Indie","Azja"],
+  TH:["Tajlandia","Azja"], SG:["Singapur","Azja"], MY:["Malezja","Azja"], ID:["Indonezja","Azja"],
+  VN:["Wietnam","Azja"], PH:["Filipiny","Azja"], HK:["Hongkong","Azja"], TW:["Tajwan","Azja"],
+  MV:["Malediwy","Azja"], LK:["Sri Lanka","Azja"], KZ:["Kazachstan","Azja"], UZ:["Uzbekistan","Azja"],
+  AU:["Australia","Oceania"], NZ:["Nowa Zelandia","Oceania"], FJ:["Fidżi","Oceania"]
+};

@@ -1,0 +1,10 @@
+{
+  "version": "0.6",
+  "build": 60,
+  "zip": "update/www.zip",
+  "sha256": "06beabad7582c5b67e1fec1835150d4995a56461adbae3d71e1947480b198df7",
+  "minApk": 6,
+  "apkCode": 6,
+  "apkVersion": "0.6",
+  "apk": "SkyBoss.apk"
+}
