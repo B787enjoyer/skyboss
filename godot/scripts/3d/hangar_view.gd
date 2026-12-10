@@ -98,7 +98,7 @@ func _setup_banner() -> void:
 	stripe.position = Vector3(0, -4.2, 0.12)
 	banner.add_child(stripe)
 	var lg: Dictionary = s.airline.get("logo", {})
-	var tex: Texture2D = Data.logo_texture(lg.id) if lg.get("type") == "preset" else null
+	var tex: Texture2D = Data.airline_logo(lg)
 	if tex:
 		var spr := Sprite3D.new()
 		spr.texture = tex
@@ -116,7 +116,7 @@ func show_plane() -> void:
 	var ac: Dictionary = s.fleet[idx]
 	var m := Game.model(ac)
 	var lg: Dictionary = s.airline.get("logo", {})
-	var logo: Texture2D = Data.logo_texture(lg.id) if lg.get("type") == "preset" else null
+	var logo: Texture2D = Data.airline_logo(lg)
 	plane = PlaneBuilder.build(m, s.airline.livery, logo, s.airline.name)
 	plane.rotation.y = -PI / 2  # nos w stronę bramy (+Z)
 	spot.add_child(plane)

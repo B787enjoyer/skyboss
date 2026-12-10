@@ -40,6 +40,20 @@ func _fit_window() -> void:
 	var portrait := w.size.y > w.size.x
 	var target := Vector2i(480, 800) if portrait else Vector2i(1280, 720)
 	if w.content_scale_size != target: w.content_scale_size = target
+	_apply_safe_area.call_deferred()
+
+## Na telefonie gra rysuje się na całym ekranie (bez czarnych pasków). Odsuwamy interfejs
+## od wycięcia na aparat i zaokrąglonych rogów, żeby nic nie było zasłonięte.
+func _apply_safe_area() -> void:
+	if not OS.has_feature("mobile"): return
+	var win := Vector2(DisplayServer.window_get_size())
+	if win.x <= 0 or win.y <= 0: return
+	var safe := Rect2(DisplayServer.get_display_safe_area())
+	var k := get_viewport_rect().size.y / win.y
+	offset_left = safe.position.x * k
+	offset_top = safe.position.y * k
+	offset_right = -maxf(0.0, win.x - safe.end.x) * k
+	offset_bottom = -maxf(0.0, win.y - safe.end.y) * k
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -125,7 +139,11 @@ func show_toast(msg: String, kind := "info") -> void:
 	p.add_child(l)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toasts.add_child(p)
-	while toasts.get_child_count() > 4: toasts.get_child(0).queue_free()
+	# najstarsze toasty usuwamy od razu (queue_free nie zmienia liczby dzieci w tej samej klatce)
+	while toasts.get_child_count() > 4:
+		var old := toasts.get_child(0)
+		toasts.remove_child(old)
+		old.queue_free()
 	var tw := p.create_tween()
 	tw.tween_interval(3.5)
 	tw.tween_property(p, "modulate:a", 0.0, 0.6)

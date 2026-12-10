@@ -21,11 +21,24 @@ static func button(text: String, cb: Callable, variation := "", disabled := fals
 		cb.call())
 	return b
 
-static func hbox(children: Array = [], sep := 8) -> HBoxContainer:
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", sep)
-	for c in children: if c: h.add_child(c)
-	return h
+## Rząd elementów. Jeśli nie ma w nim zawijanego tekstu, na wąskim ekranie (telefon)
+## przyciski same przechodzą do następnej linii zamiast wychodzić poza ekran.
+static func hbox(children: Array = [], sep := 8) -> Container:
+	var wraps := children.any(func(c): return c is Label and (c as Label).autowrap_mode != TextServer.AUTOWRAP_OFF)
+	if wraps:
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", sep)
+		for c in children: if c: h.add_child(c)
+		return h
+	return flow(children, sep)
+
+## Rząd, który zawija się do kolejnej linii, gdy brakuje miejsca
+static func flow(children: Array = [], sep := 8) -> HFlowContainer:
+	var f := HFlowContainer.new()
+	f.add_theme_constant_override("h_separation", sep)
+	f.add_theme_constant_override("v_separation", 6)
+	for c in children: if c: f.add_child(c)
+	return f
 
 static func vbox(children: Array = [], sep := 6) -> VBoxContainer:
 	var v := VBoxContainer.new()
@@ -67,6 +80,8 @@ static func option(items: Array, selected := 0, cb: Callable = Callable()) -> Op
 	if items.size() > 0: o.select(clampi(selected, 0, items.size() - 1))
 	if cb.is_valid(): o.item_selected.connect(func(i): cb.call(o.get_item_metadata(i)))
 	o.fit_to_longest_item = false
+	o.clip_text = true   # długa nazwa nie może rozepchnąć ekranu na telefonie
+	o.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return o
 
 static func clear(node: Node) -> void:

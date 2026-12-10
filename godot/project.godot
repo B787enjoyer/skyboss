@@ -31,7 +31,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=4
+window/handheld/orientation=1
 
 [gui]
 
@@ -43,6 +43,8 @@ pointing/emulate_touch_from_mouse=false
 pointing/emulate_mouse_from_touch=true
 
 [rendering]
+
+environment/defaults/default_clear_color=Color(0.043, 0.075, 0.122, 1)
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
