@@ -57,8 +57,8 @@ Ten folder to projekt gry SkyBoss w silniku **Godot 4.7**. Wersja przeglądarkow
 ## Android (APK)
 
 - Gotowe ustawienia eksportu są w `export_presets.cfg` (Project → Export → „Android”).
-- Aplikacja nazywa się **SkyBoss Godot** (`com.skyboss.godot`) i instaluje się **obok** starej aplikacji SkyBoss.
-  Grę przenosisz między nimi przez konto w chmurze albo kod zapisu.
+- Aplikacja to **SkyBoss** (`com.skyboss.game`) i instaluje się **na miejsce** starej aplikacji (wersja web miała Version Code 6, Godot zaczyna od 7).
+  Lokalne zapisy starej aplikacji nie przechodzą – przed instalacją zapisz grę w chmurze albo skopiuj kod zapisu.
 - Podpis: ten sam klucz co stara aplikacja (`skyboss.keystore`). Klucza **nie** trzymamy w repozytorium.
 - Budowanie z terminala: `tools/export_android.sh` (instrukcja w środku pliku).
 - Przy każdej nowej wersji podbij *Version Code* w ustawieniach eksportu, inaczej telefon nie przyjmie aktualizacji.
