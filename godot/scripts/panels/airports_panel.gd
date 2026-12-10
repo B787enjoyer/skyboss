@@ -11,7 +11,7 @@ func refresh() -> void:
 func _hub_card(iata: String) -> Control:
 	var v := Ui.vbox()
 	var h := Hubs.ensure(iata)
-	v.add_child(Ui.label("🏢 " + Ui.airport_name(iata), "Big"))
+	v.add_child(Ui.hbox([Ui.label("🏢 " + Ui.airport_name(iata), "Big"), Ui.spacer(), Ui.button("🏗️ Rozbuduj (3D)", func(): GameDialogs.hub3d(iata), "Primary")]))
 	var cong := Hubs.congestion(iata)
 	v.add_child(Ui.label("Samoloty na trasach z hubu: %d · stanowiska: %d%s" % [Hubs.based(iata), Hubs.gates(iata), " · ⚠ korki!" if cong > 0 else ""], "Bad" if cong > 0 else "Muted", true))
 	if h.build:

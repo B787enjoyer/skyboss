@@ -45,6 +45,8 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		Save.autosave()
 		get_tree().quit()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		go_back()
 	elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		Save.autosave()
 		if Cloud.pending: Cloud.flush()
@@ -62,6 +64,22 @@ func _on_paper(p: Dictionary) -> void:
 	if not newspaper.visible: _speed_before_paper = maxi(1, int(Game.s.speed))
 	Game.s.speed = 0
 	newspaper.show_paper(p)
+
+## Przycisk „wstecz” na Androidzie: zamyka gazetę/okienko/konsolę, potem wraca do menu, a z menu wychodzi z gry
+func go_back() -> void:
+	if newspaper.visible:
+		newspaper._on_next_pressed()
+	elif console.visible:
+		toggle_console()
+	elif modal_layer.get_child_count() > 0:
+		modal_layer.get_child(modal_layer.get_child_count() - 1).close()
+	elif current and current.has_method("is_game_screen"):
+		confirm("Wyjść do menu głównego? Gra zostanie zapisana.", exit_to_menu, "Wyjdź")
+	elif current and current.scene_file_path == SETUP.resource_path:
+		show_menu()
+	else:
+		Save.autosave()
+		get_tree().quit()
 
 func paused_by_modal() -> bool:
 	if newspaper and newspaper.visible: return true

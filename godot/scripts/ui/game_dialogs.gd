@@ -134,6 +134,16 @@ static func hangar(ac_id := "") -> void:
 	if ac_id != "": v.open_at(ac_id)
 	main.modal_layer.add_child(v)
 
+## Hub 3D: lotnisko z prawdziwymi pasami i rozbudową bazy
+static func hub3d(iata: String) -> void:
+	var main := _main()
+	if not iata in Game.s.hubs: return
+	for c in main.modal_layer.get_children():
+		if c.has_method("open_at") or c.has_method("render_panel"): c.queue_free()
+	var v: Control = load("res://scenes/3d/hub_view.tscn").instantiate()
+	main.modal_layer.add_child(v)
+	v.open(iata)
+
 static func airport(screen: Node, iata: String) -> void:
 	var main := _main()
 	var a: Dictionary = Data.AP[iata]
@@ -148,7 +158,9 @@ static func airport(screen: Node, iata: String) -> void:
 	if not w.is_empty():
 		box.add_child(Ui.label("%s %s%s" % [World.WX[w.type].icon, World.WX[w.type].name, " – lotnisko zamknięte" if w.sev == 3 else ""], "Bad" if w.sev >= 2 else "Muted"))
 	if iata in s.hubs:
-		box.add_child(Ui.label("🏢 Twoja baza", "Good"))
+		box.add_child(Ui.hbox([Ui.label("🏢 Twoja baza", "Good"), Ui.spacer(), Ui.button("🏗️ Rozbuduj hub (3D)", func():
+			m.close()
+			hub3d(iata), "Primary")]))
 	box.add_child(HSeparator.new())
 	# trasy z hubów
 	for h in s.hubs:
