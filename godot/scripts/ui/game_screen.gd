@@ -36,15 +36,17 @@ func is_game_screen() -> bool:
 
 func _ready() -> void:
 	for t in TABS:
-		var b := Button.new()
-		b.text = "%s %s" % [t.icon, t.name]
-		b.toggle_mode = true
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.clip_text = true
-		b.focus_mode = Control.FOCUS_NONE  # na telefonie fokus zostawiał podświetlony przycisk po zmianie zakładki
+		var b := NavButton.new(t.icon, t.name)
 		b.set_meta("tab", t.id)
 		b.pressed.connect(func(): open_tab(t.id))
 		nav.add_child(b)
+	more_btn = NavButton.new("☰", "Więcej")
+	more_btn.set_meta("tab", "more")
+	more_btn.pressed.connect(_toggle_more)
+	nav.add_child(more_btn)
+	_build_more_sheet()
+	Game.news_added.connect(func(_m, _k):
+		if tab != "news": _set_news_badge(true))
 	for sp in Data.bal.speeds:
 		var b := Button.new()
 		b.text = "⏸" if sp == 0 else "▶" if sp == 1 else "▶▶" if sp == 2 else "x%d" % sp
@@ -135,7 +137,7 @@ func _update_top() -> void:
 	%Sat.add_theme_color_override("font_color", Ui.cond_color(s.satisfaction))
 	%Rep.text = "%d" % roundi(s.reputation)
 	var d := U.game_date(s.t)
-	%DateLabel.text = ("Dzień %d" % d.day) if phone else "Dzień %d · %s" % [d.day, World.date_label()]
+	%DateLabel.text = World.date_short() if phone else "Dzień %d · %s" % [d.day, World.date_label()]
 	%Time.text = "%s:%s" % [d.hh, d.mm]
 	%Fuel.text = "$%.2f/kg" % s.fuelPrice
 	for b in speeds.get_children(): b.button_pressed = b.get_meta("speed") == int(s.speed)
@@ -151,7 +153,9 @@ func _on_news(msg: String, _kind: String) -> void:
 
 func open_tab(id: String) -> void:
 	tab = id
-	for b in nav.get_children(): b.button_pressed = b.get_meta("tab") == id
+	_close_more()
+	if id == "news": _set_news_badge(false)
+	_update_nav()
 	if panel:
 		panel.visible = false
 		panel = null
@@ -183,10 +187,7 @@ func _apply_layout() -> void:
 	map.visible = not (phone and side.visible)
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL if phone else Control.SIZE_FILL
 	side.custom_minimum_size.x = 0.0 if phone else minf(520.0, w * 0.45)
-	for b in nav.get_children():
-		var t: String = b.get_meta("tab")
-		for x in TABS:
-			if x.id == t: b.text = x.icon if phone else "%s %s" % [x.icon, x.name]
+	_update_nav()
 	%Stats2.visible = not phone
 	%BrandText.visible = not phone
 	%Brand.custom_minimum_size.x = 48.0 if phone else 220.0
@@ -206,3 +207,96 @@ func show_airport(iata: String) -> void:
 
 func show_aircraft(ac: Dictionary) -> void:
 	if not ac.is_empty(): GameDialogs.aircraft(self, ac)
+
+# ---------------------------------------------------------------- dolny pasek
+## Zakładki widoczne na pasku telefonu; reszta jest pod "Więcej"
+@export var phone_tabs: PackedStringArray = ["map", "fleet", "routes", "market"]
+var more_btn: NavButton
+var more_sheet: Control
+var _news_unread := false
+
+func _update_nav() -> void:
+	var in_more := phone and not tab in phone_tabs
+	for b in nav.get_children():
+		var t: String = b.get_meta("tab")
+		if b == more_btn:
+			b.visible = phone
+			b.button_pressed = in_more or (more_sheet != null and more_sheet.visible)
+			b.set_badge(_news_unread and phone and not "news" in phone_tabs)
+			# gdy otwarta jest zakładka spod "Więcej", przycisk pokazuje jej ikonę
+			var ic := "☰"
+			if in_more:
+				for x in TABS:
+					if x.id == tab: ic = x.icon
+			b.set_icon_text(ic)
+		else:
+			b.visible = not phone or t in phone_tabs
+			b.button_pressed = t == tab
+			if t == "news": b.set_badge(_news_unread)
+	if more_sheet:
+		for b in more_sheet.find_children("*", "NavButton", true, false):
+			b.button_pressed = b.get_meta("tab") == tab
+			if b.get_meta("tab") == "news": b.set_badge(_news_unread)
+
+func _set_news_badge(on: bool) -> void:
+	_news_unread = on
+	_update_nav()
+
+func _build_more_sheet() -> void:
+	more_sheet = Control.new()
+	more_sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	more_sheet.visible = false
+	add_child(more_sheet)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.gui_input.connect(func(e):
+		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed: _close_more())
+	more_sheet.add_child(dim)
+	var card := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("#13233a")
+	sb.border_color = Color("#24405f")
+	sb.set_border_width_all(1)
+	sb.corner_radius_top_left = 16
+	sb.corner_radius_top_right = 16
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 12
+	sb.content_margin_bottom = 12
+	card.add_theme_stylebox_override("panel", sb)
+	card.name = "Card"
+	more_sheet.add_child(card)
+	var v := VBoxContainer.new()
+	card.add_child(v)
+	v.add_child(Ui.label("Więcej", "Muted"))
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	v.add_child(grid)
+	for t in TABS:
+		if t.id in phone_tabs: continue
+		var b := NavButton.new(t.icon, t.name)
+		b.custom_minimum_size = Vector2(0, 64)
+		b.name_label.add_theme_font_size_override("font_size", 13)
+		b.set_meta("tab", t.id)
+		b.pressed.connect(func(): open_tab(t.id))
+		grid.add_child(b)
+
+func _toggle_more() -> void:
+	if more_sheet.visible: _close_more()
+	else:
+		more_sheet.visible = true
+		var card: Control = more_sheet.get_node("Card")
+		var bar: Control = %NavBar
+		card.reset_size()
+		var w := size.x
+		card.size.x = w
+		card.position = Vector2(0, bar.global_position.y - global_position.y - card.get_combined_minimum_size().y)
+		_update_nav()
+
+func _close_more() -> void:
+	if more_sheet and more_sheet.visible:
+		more_sheet.visible = false
+		_update_nav()

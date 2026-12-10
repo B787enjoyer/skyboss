@@ -21,15 +21,38 @@ func _t(t: float) -> float:
 func day(t := -1.0) -> int:
 	return floori(_t(t) / 1440.0) + 1
 
+func year_len() -> int:
+	var n := 0
+	for d in Data.bal.month_days: n += d
+	return maxi(1, n)
+
+## Kalendarz: dzień 1 gry = 1 stycznia roku 1. Zwraca {year, month (0-11), dom (1-31), doy (0..)}.
+func cal(t := -1.0) -> Dictionary:
+	var d0 := day(t) - 1
+	var yl := year_len()
+	var doy := d0 % yl
+	var m := 0
+	var rest := doy
+	while m < 11 and rest >= Data.bal.month_days[m]:
+		rest -= Data.bal.month_days[m]
+		m += 1
+	return {"year": d0 / yl + 1, "month": m, "dom": rest + 1, "doy": doy}
+
 func month_idx(t := -1.0) -> int:
-	return ((day(t) - 1) / Data.bal.days_per_month) % 12
+	return cal(t).month
 
 func year(t := -1.0) -> int:
-	return (day(t) - 1) / (Data.bal.days_per_month * 12) + 1
+	return cal(t).year
 
+## "❄️ 15 stycznia, rok 1"
 func date_label(t := -1.0) -> String:
-	var m := month_idx(t)
-	return "%s %s, rok %d" % [Data.MONTH_ICON[m], Data.MONTHS[m], year(t)]
+	var c := cal(t)
+	return "%s %d %s, rok %d" % [Data.MONTH_ICON[c.month], c.dom, Data.MONTHS_GEN[c.month], c.year]
+
+## "15 sty" – krótko, na pasek telefonu
+func date_short(t := -1.0) -> String:
+	var c := cal(t)
+	return "%d %s" % [c.dom, Data.MONTHS_SHORT[c.month]]
 
 func ap_type(iata: String) -> String:
 	return _ap_type.get(iata, "city")
