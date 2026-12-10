@@ -13,7 +13,9 @@ extends Control
 @onready var crew_check: CheckBox = %HireCrew
 @onready var summary: Label = %Summary
 
-var cfg := {"mode": "pax", "country": "PL", "home": "WAW", "logo": {"type": "preset", "id": "logo1"}, "primary": "#1565c0", "plane": "atr72"}
+var cfg := {"mode": "pax", "country": "PL", "home": "WAW", "logo": {"type": "preset", "id": "logo1"}, "primary": "#1565c0", "plane": "atr72",
+	"livery": {"pattern": "classic", "colors": ["#1565c0", "#90caf9", "#ffffff"]}}
+@onready var preview: PlaneSide = %Preview
 
 func _ready() -> void:
 	mode_opt.add_item("🧳 Pasażerskie", 0)
@@ -38,7 +40,20 @@ func _ready() -> void:
 	code_edit.text_changed.connect(func(_t): code_edit.set_meta("auto", false))
 	lease_check.toggled.connect(func(_b): _update_summary())
 	crew_check.toggled.connect(func(_b): _update_summary())
+	cfg.livery.colors = LiveryColors.sets(cfg.primary)[0]
+	_update_preview()
 	_update_summary()
+
+func _update_preview() -> void:
+	preview.set_livery(cfg.livery)
+	preview.logo = Data.logo_texture(cfg.logo.id)
+	preview.set_model(Data.AC[cfg.plane])
+
+func _on_livery_pressed() -> void:
+	GameDialogs.livery_editor(cfg.livery, func(liv: Dictionary) -> bool:
+		cfg.livery = liv
+		_update_preview()
+		return true, {"mode": cfg.mode, "primary": cfg.primary, "model": cfg.plane, "logo": Data.logo_texture(cfg.logo.id)})
 
 func _auto_code(t: String) -> String:
 	var words := t.strip_edges().to_upper().split(" ", false)
@@ -68,7 +83,8 @@ func _fill_logos() -> void:
 		b.button_pressed = cfg.logo.id == id
 		b.pressed.connect(func():
 			cfg.logo = {"type": "preset", "id": id}
-			_fill_logos())
+			_fill_logos()
+			_update_preview())
 		logos_box.add_child(b)
 
 func _fill_colors() -> void:
@@ -85,7 +101,9 @@ func _fill_colors() -> void:
 		for k in ["normal", "hover", "pressed"]: b.add_theme_stylebox_override(k, st)
 		b.pressed.connect(func():
 			cfg.primary = h
-			_fill_colors())
+			cfg.livery = {"pattern": cfg.livery.pattern, "colors": LiveryColors.sets(h)[0]}
+			_fill_colors()
+			_update_preview())
 		colors_box.add_child(b)
 
 func _fill_planes() -> void:
@@ -101,6 +119,7 @@ func _fill_planes() -> void:
 		b.pressed.connect(func():
 			cfg.plane = m.id
 			_fill_planes()
+			_update_preview()
 			_update_summary())
 		planes_box.add_child(b)
 
@@ -119,6 +138,7 @@ func _update_summary() -> void:
 func _on_mode_selected(i: int) -> void:
 	cfg.mode = "cargo" if i == 1 else "pax"
 	_fill_planes()
+	_update_preview()
 	_update_summary()
 
 func _on_country_selected(i: int) -> void:
@@ -138,9 +158,8 @@ func _on_start_pressed() -> void:
 		Game.say("Podaj nazwę linii (min. 2 znaki) i kod (2–3 znaki).", "bad")
 		Sfx.play("error")
 		return
-	var colors := [cfg.primary, Color(cfg.primary).lightened(0.55).to_html(false), "#ffffff"]
 	Game.new_game({"name": nm.substr(0, 28), "code": code.substr(0, 3), "country": cfg.country, "home": cfg.home, "logo": cfg.logo,
-		"primary": cfg.primary, "livery": {"pattern": "classic", "colors": colors}, "mode": cfg.mode})
+		"primary": cfg.primary, "livery": cfg.livery.duplicate(true), "mode": cfg.mode})
 	var ac := Game.buy_aircraft(cfg.plane, lease_check.button_pressed)
 	if crew_check.button_pressed and not ac.is_empty():
 		for i in Data.AC[cfg.plane].crew:

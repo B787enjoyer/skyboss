@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/setup.gd" id="1_setup"]
+[ext_resource type="Script" path="res://scripts/ui/plane_side.gd" id="2_ps"]
 
 [node name="Setup" type="Control"]
 layout_mode = 3
@@ -104,6 +105,16 @@ text = "Kolor przewodni"
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="Preview" type="Control" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+script = ExtResource("2_ps")
+
+[node name="Livery" type="Button" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+text = "🎨 Wzór i kolory malowania"
+
 [node name="PierwszysamolotLabel" type="Label" parent="Scroll/Center/Panel/VBox"]
 layout_mode = 2
 theme_type_variation = &"Muted"
@@ -149,5 +160,6 @@ text = "Startujemy! ✈"
 [connection signal="item_selected" from="Scroll/Center/Panel/VBox/Mode" to="." method="_on_mode_selected"]
 [connection signal="item_selected" from="Scroll/Center/Panel/VBox/Country" to="." method="_on_country_selected"]
 [connection signal="item_selected" from="Scroll/Center/Panel/VBox/Home" to="." method="_on_home_selected"]
+[connection signal="pressed" from="Scroll/Center/Panel/VBox/Livery" to="." method="_on_livery_pressed"]
 [connection signal="pressed" from="Scroll/Center/Panel/VBox/Buttons/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="Scroll/Center/Panel/VBox/Buttons/Start" to="." method="_on_start_pressed"]

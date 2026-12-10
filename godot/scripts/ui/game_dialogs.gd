@@ -74,6 +74,14 @@ static func airline_menu(screen: Node) -> void:
 	box.add_child(air_chk)
 	box.add_child(HSeparator.new())
 	box.add_child(Ui.label("✈️ Moja linia", "Big"))
+	var ps := PlaneSide.new()
+	ps.custom_minimum_size = Vector2(0, 120)
+	ps.use_airline(s.airline)
+	if s.fleet.size() > 0: ps.set_model(Game.model(s.fleet[0]))
+	box.add_child(ps)
+	box.add_child(Ui.button("🎨 Zmień malowanie floty", func():
+		m.close()
+		repaint(screen)))
 	var name_e := LineEdit.new()
 	name_e.text = s.airline.name
 	name_e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -180,6 +188,11 @@ static func aircraft(screen: Node, ac: Dictionary) -> void:
 	var reopen := func():
 		m.close()
 		aircraft(screen, ac)
+	var pic := PlaneSide.new()
+	pic.custom_minimum_size = Vector2(0, 110)
+	pic.use_airline(s.airline)
+	pic.set_model(md)
+	box.add_child(pic)
 	box.add_child(Ui.label("%s · %s%s" % [md.name, md.maker, " · leasing" if ac.leased else ""], "Muted", true))
 	box.add_child(Ui.label(status_text(ac), "", true))
 	box.add_child(Ui.hbox([Ui.label("Stan techniczny: %d%%" % roundi(ac.condition)), Ui.bar(ac.condition, 100, Ui.cond_color(ac.condition))]))
@@ -279,3 +292,119 @@ static func aircraft(screen: Node, ac: Dictionary) -> void:
 			Game.sell_aircraft(ac)
 			m.close()), "Danger", ac.status == "flying")]))
 	m = main.show_modal("✈️ %s – %s" % [ac.reg, md.name], box, false, 600)
+
+# ---------------------------------------------------------------- edytor malowania
+## livery = {pattern, colors[3]}; on_save(nowe_malowanie) – wołane po kliknięciu „Zapisz”
+static func livery_editor(livery: Dictionary, on_save: Callable, opts: Dictionary = {}) -> void:
+	var main := _main()
+	var L := {"pattern": livery.get("pattern", "classic"), "colors": livery.colors.duplicate()}
+	var primary: String = opts.get("primary", L.colors[0])
+	var unlocked: Callable = opts.get("unlocked", func(): return false)
+	var mode: String = opts.get("mode", "pax")
+	var models: Array = Data.AC_LIST.filter(func(m): return m.type == mode)
+	var model_id: String = opts.get("model", "")
+	if model_id == "": model_id = "a20n" if mode == "pax" else "b738f"
+	var slot := [0]
+	var box := Ui.vbox()
+	var m: Node
+	var preview := PlaneSide.new()
+	preview.custom_minimum_size = Vector2(0, 170)
+	if opts.has("logo"): preview.logo = opts.logo
+	box.add_child(preview)
+	var body := Ui.vbox()
+	box.add_child(body)
+	var draw := func(self_ref: Callable) -> void:
+		preview.set_livery(L)
+		if Data.AC.has(model_id): preview.set_model(Data.AC[model_id])
+		Ui.clear(body)
+		var mitems := []
+		for x in models: mitems.append([x.name, x.id])
+		body.add_child(Ui.hbox([Ui.label("Podgląd na:", "Muted"), Ui.option(mitems, mitems.map(func(i): return i[1]).find(model_id), func(v):
+			model_id = v
+			self_ref.call(self_ref))]))
+		body.add_child(Ui.label("Wzór", "Muted"))
+		var pf := HFlowContainer.new()
+		for p in PlaneSide.PATTERNS:
+			var pb := Button.new()
+			pb.text = p.name
+			pb.toggle_mode = true
+			pb.button_pressed = L.pattern == p.id
+			pb.pressed.connect(func():
+				L.pattern = p.id
+				self_ref.call(self_ref))
+			pf.add_child(pb)
+		body.add_child(pf)
+		body.add_child(Ui.label("Kolory – wybierz pole, potem kolor", "Muted"))
+		var slots := Ui.hbox()
+		for i in 3:
+			var sb := LiveryColors.swatch(L.colors[i], 40, slot[0] == i)
+			sb.tooltip_text = ["Kolor główny", "Kolor dodatkowy", "Akcent"][i]
+			sb.pressed.connect(func():
+				slot[0] = i
+				self_ref.call(self_ref))
+			slots.add_child(sb)
+		slots.add_child(Ui.spacer())
+		slots.add_child(Ui.button("🎲 Losuj", func():
+			var pal: Array = _palette(primary, unlocked.call())
+			for i in 3: L.colors[i] = U.pick(pal)
+			L.pattern = U.pick(PlaneSide.PATTERNS).id
+			self_ref.call(self_ref)))
+		body.add_child(slots)
+		var pal_box := HFlowContainer.new()
+		for c in _palette(primary, unlocked.call()):
+			var cb := LiveryColors.swatch(c, 28, L.colors[slot[0]].to_lower() == c.to_lower())
+			cb.pressed.connect(func():
+				L.colors[slot[0]] = c
+				self_ref.call(self_ref))
+			pal_box.add_child(cb)
+		body.add_child(pal_box)
+		var sets_box := HFlowContainer.new()
+		var sets: Array = LiveryColors.sets(primary)
+		if unlocked.call(): sets = LiveryColors.SETS + sets.slice(0, 3)
+		for st in sets:
+			var row := Ui.hbox([], 0)
+			for c in st: row.add_child(LiveryColors.swatch(c, 18))
+			var holder := Button.new()
+			holder.custom_minimum_size = Vector2(70, 30)
+			holder.add_child(row)
+			row.position = Vector2(8, 6)
+			row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			for c in row.get_children(): c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			holder.pressed.connect(func():
+				L.colors = st.duplicate()
+				self_ref.call(self_ref))
+			sets_box.add_child(holder)
+		body.add_child(Ui.label("Gotowe zestawy", "Muted"))
+		body.add_child(sets_box)
+		if not unlocked.call() and opts.has("on_unlock"):
+			body.add_child(Ui.button("🔓 Odblokuj pełną paletę (%s)" % U.money(Data.bal.palette_unlock), func():
+				if opts.on_unlock.call(): self_ref.call(self_ref)))
+		var cost: float = opts.get("cost", 0.0)
+		body.add_child(Ui.hbox([Ui.label(("Przemalowanie floty: %s" % U.money(cost)) if cost > 0 else "", "Muted"), Ui.spacer(), Ui.button("Zapisz malowanie", func():
+			if on_save.call(L): m.close(), "Primary")]))
+	draw.call(draw)
+	m = main.show_modal("🎨 Malowanie samolotów", box, true, 640)
+
+static func _palette(primary: String, unlocked: bool) -> Array:
+	if not unlocked: return LiveryColors.shades(primary)
+	var out: Array = LiveryColors.shades(primary, 7)
+	for c in LiveryColors.PALETTE:
+		if not c in out: out.append(c)
+	return out
+
+## Przemalowanie floty z gry (płatne)
+static func repaint(screen: Node) -> void:
+	var s := Game.s
+	var cost: float = s.fleet.size() * Data.bal.repaint_cost
+	var lg: Dictionary = s.airline.logo
+	livery_editor(s.airline.livery, func(liv: Dictionary) -> bool:
+		if cost > 0 and not Game.spend("zakupy", cost, "Przemalowanie floty"): return false
+		s.airline.livery = liv
+		s.airline.accent = liv.colors[1]
+		Game.news("🎨 Nowe malowanie floty%s!" % ((" (%s)" % U.money(cost)) if cost > 0 else ""), "good")
+		Sfx.play("purchase", 0.6)
+		Game.emit_change()
+		return true, {"mode": Game.mode, "primary": s.airline.color, "cost": cost, "logo": Data.logo_texture(lg.id) if lg.get("type") == "preset" else null,
+		"model": s.fleet[0].model if s.fleet.size() > 0 else "",
+		"unlocked": func(): return s.unlocks.get("palette", false),
+		"on_unlock": func() -> bool: return Game.unlock_palette()})

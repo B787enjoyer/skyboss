@@ -8,6 +8,9 @@ var ac: Dictionary
 func show_aircraft(a: Dictionary) -> void:
 	ac = a
 	var md := Game.model(a)
+	if %Pic.shape != md.shape or %Pic.color1 != Color(Game.s.airline.livery.colors[0]) or %Pic.pattern != Game.s.airline.livery.pattern:
+		%Pic.use_airline(Game.s.airline)
+		%Pic.set_model(md)
 	%Reg.text = a.reg
 	%Model.text = md.name + (" · leasing" if a.leased else "")
 	var r := Game.route(a.routeId)
