@@ -52,5 +52,16 @@ func _ready() -> void:
 	Game.advance(1440 * 70)
 	print("cargo day ", World.day(), " cash ", U.money(Game.s.cash), " flights ", Game.s.stats.flights, " t ", Game.s.stats.cargo, " awards ", Game.s.awardLog.size())
 	if Game.s.stats.flights < 50: fails += 1; print("FAIL: cargo flights")
+	_events_check()
+	for d in 400: Game.advance(1440)
+	print("after 400 days events ok, news ", Game.s.news.size(), " effects ", Game.s.effects.size())
 	print("RESULT: ", "OK" if fails == 0 else "FAILED %d" % fails)
 	get_tree().quit(fails)
+
+func _events_check() -> int:
+	var bad := 0
+	for e in Events.LIST:
+		for i in 5:
+			var r := Events.make(e.id)
+			if not r.is_empty(): Events.fire(e, r, true)
+	return bad

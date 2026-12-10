@@ -84,8 +84,7 @@ func _run(text: String) -> void:
 				if args.is_empty():
 					log_line("Wydarzenia: " + ", ".join(Events.IDS))
 					return
-				var mine := World.my_airports()
-				var ok := Events.fire(args[0], Data.AP[U.pick(mine)])
+				var ok := Events.force(args[0])
 				log_line("✔ Wydarzenie uruchomione." if ok else "Nie da się uruchomić tego wydarzenia.", "ok" if ok else "err")
 		_:
 			log_line("Nieznana komenda. Wpisz /help", "err")

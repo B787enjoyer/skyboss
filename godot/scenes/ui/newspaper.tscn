@@ -1,0 +1,229 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/newspaper.gd" id="0_np"]
+[ext_resource type="SystemFont" path="res://theme/paper_font.tres" id="1_font"]
+[ext_resource type="SystemFont" path="res://theme/paper_font_bold.tres" id="2_bold"]
+
+[sub_resource type="StyleBoxFlat" id="paper_style"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 22.0
+content_margin_bottom = 16.0
+bg_color = Color(0.957, 0.929, 0.851, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6, 0.55, 0.45, 1)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="photo_style"]
+bg_color = Color(0.85, 0.82, 0.74, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.36, 0.3, 1)
+
+[node name="Newspaper" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("0_np")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Paper" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("paper_style")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Mast" type="HBoxContainer" parent="Center/Paper/VBox"]
+layout_mode = 2
+
+[node name="Side1" type="Label" parent="Center/Paper/VBox/Mast"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 12
+text = "Wydanie nadzwyczajne"
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Center/Paper/VBox/Mast"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 40
+text = "KURIER LOTNICZY"
+horizontal_alignment = 1
+
+[node name="Side2" type="Label" parent="Center/Paper/VBox/Mast"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 12
+text = "Cena: $2"
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="Rule1" type="ColorRect" parent="Center/Paper/VBox"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+color = Color(0.13, 0.11, 0.09, 1)
+
+[node name="Meta" type="Label" parent="Center/Paper/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 12
+text = "data"
+unique_name_in_owner = true
+horizontal_alignment = 1
+
+[node name="Rule2" type="ColorRect" parent="Center/Paper/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.13, 0.11, 0.09, 1)
+
+[node name="Headline" type="Label" parent="Center/Paper/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 30
+text = "NAGŁÓWEK"
+unique_name_in_owner = true
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="Center/Paper/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 17
+text = "podtytuł"
+unique_name_in_owner = true
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="Cols" type="HBoxContainer" parent="Center/Paper/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Photo" type="PanelContainer" parent="Center/Paper/VBox/Cols"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 170)
+layout_mode = 2
+theme_override_styles/panel = SubResource("photo_style")
+
+[node name="PV" type="VBoxContainer" parent="Center/Paper/VBox/Cols/Photo"]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="Label" parent="Center/Paper/VBox/Cols/Photo/PV"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 72
+text = "📰"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Caption" type="Label" parent="Center/Paper/VBox/Cols/Photo/PV"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 11
+text = "Fot."
+unique_name_in_owner = true
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="Text" type="VBoxContainer" parent="Center/Paper/VBox/Cols"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Body" type="Label" parent="Center/Paper/VBox/Cols/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 15
+text = "treść"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+autowrap_mode = 3
+
+[node name="ImpactBox" type="PanelContainer" parent="Center/Paper/VBox/Cols/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="IV" type="VBoxContainer" parent="Center/Paper/VBox/Cols/Text/ImpactBox"]
+layout_mode = 2
+
+[node name="ImpactTitle" type="Label" parent="Center/Paper/VBox/Cols/Text/ImpactBox/IV"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 15
+text = "✈ Co to oznacza dla Twojej linii?"
+
+[node name="Effect" type="Label" parent="Center/Paper/VBox/Cols/Text/ImpactBox/IV"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 14
+text = "efekt"
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Others" type="Label" parent="Center/Paper/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 12
+text = "W skrócie"
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Foot" type="HBoxContainer" parent="Center/Paper/VBox"]
+layout_mode = 2
+
+[node name="Paused" type="Label" parent="Center/Paper/VBox/Foot"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.11, 0.09, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 12
+text = "⏸ Czas gry zatrzymany na czas czytania"
+size_flags_horizontal = 3
+
+[node name="Next" type="Button" parent="Center/Paper/VBox/Foot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Primary"
+text = "Wracam do gry ▶"
+
+[connection signal="pressed" from="Center/Paper/VBox/Foot/Next" to="." method="_on_next_pressed"]

@@ -54,6 +54,14 @@ func _ready() -> void:
 	await shot("08_admin")
 	main.close_all_modals()
 	main.toggle_console()
+	Events.force("volcano")
+	Events.force("summit")
+	await get_tree().create_timer(0.8).timeout
+	await shot("12_paper")
+	main.newspaper._on_next_pressed()
+	await get_tree().create_timer(0.8).timeout
+	main.newspaper._on_next_pressed()
+	assert(Game.s.speed > 0)
 	get_window().size = Vector2i(420, 860)
 	await get_tree().process_frame
 	gs.open_tab("fleet")

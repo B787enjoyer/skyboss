@@ -57,6 +57,11 @@ static func airline_menu(screen: Node) -> void:
 		Settings.set_value("volume", v))
 	box.add_child(Ui.hbox([Ui.label("Głośność", "Muted"), vol]))
 	vol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var pap := CheckBox.new()
+	pap.text = "Gazeta „Kurier Lotniczy” przy ważnych wydarzeniach"
+	pap.button_pressed = Events.papers_on
+	pap.toggled.connect(func(b): Events.set_papers(b))
+	box.add_child(pap)
 	var ai_chk := CheckBox.new()
 	ai_chk.text = "Pokazuj samoloty konkurencji na mapie"
 	ai_chk.button_pressed = screen.map.show_ai_planes
