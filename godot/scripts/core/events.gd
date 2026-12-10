@@ -43,6 +43,10 @@ const LIST := [
 ]
 
 var papers_on := true
+## Wydarzenia bliżej niż tyle km od Twojej bazy zawsze trafiają na pierwszą stronę gazety
+var paper_radius_km := 2000.0
+## Najdłuższa przerwa (dni gry) bez gazety – potem pokazujemy też wydarzenie z dalszego świata
+var paper_max_gap_days := 3
 
 func _ready() -> void:
 	papers_on = Settings.get_value("papers", true)
@@ -103,8 +107,10 @@ func _ok(id: String) -> bool:
 
 # ---------------------------------------------------------------- losowanie
 func daily() -> void:
-	if randf() > Data.bal.event_chance: return
-	var list: Array = LIST.filter(func(e): return _ok(e.id))
+	if not Game.s.has("lastPaper"): Game.s.lastPaper = int(Game.s.t / 1440)
+	var overdue := papers_on and int(Game.s.t / 1440) - int(Game.s.lastPaper) >= paper_max_gap_days
+	if not overdue and randf() > Data.bal.event_chance: return
+	var list: Array = LIST.filter(func(e): return _ok(e.id) and (e.paper or not overdue))
 	for tries in 6:
 		var total := 0.0
 		for e in list: total += e.w
@@ -127,7 +133,10 @@ func make(id: String) -> Dictionary:
 func fire(ev: Dictionary, r: Dictionary, forced := false) -> void:
 	r.apply.call()
 	var a: Dictionary = r.get("a", {})
-	var mine_hit: bool = r.get("mine", false) or r.get("global", false) or (not a.is_empty() and (mine().has(a.iata) or Game.s.hubs.any(func(h): return Game.dist(h, a.iata) < 1200)))
+	var mine_hit: bool = r.get("mine", false) or r.get("global", false) or (not a.is_empty() and (mine().has(a.iata) or Game.s.hubs.any(func(h): return Game.dist(h, a.iata) < paper_radius_km)))
+	# Gazeta ma się pojawiać regularnie: jeśli dawno jej nie było, pokaż też wydarzenie z dalszego świata.
+	var today := int(Game.s.t / 1440)
+	if today - int(Game.s.get("lastPaper", -99)) >= paper_max_gap_days: mine_hit = true
 	if ev.paper and r.has("headline"):
 		var bad: bool = ev.cat == "disaster" or r.get("kind") == "bad" or ev.id in ["fuel", "strike", "flu"]
 		Game.news("%s %s – %s" % [r.icon, r.headline, r.effect], "bad" if bad else "good")
@@ -137,6 +146,7 @@ func fire(ev: Dictionary, r: Dictionary, forced := false) -> void:
 			p.cat = ev.cat
 			p.id = ev.id
 			p.bad = bad
+			Game.s.lastPaper = today
 			paper.emit(p)
 		else: Sfx.play("notify", 0.4)
 	elif r.has("msg"):

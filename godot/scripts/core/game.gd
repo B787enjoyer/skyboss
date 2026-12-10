@@ -542,12 +542,13 @@ func end_of_day(day_idx: int) -> void:
 	Rivals.update_reputation()
 	Rivals.check_achievements()
 	var day := day_idx + 1
-	if day % bal.days_per_month == 0:
-		var mi := World.month_idx(s.t + 1)
+	var next := World.cal(s.t + 1)
+	if next.dom == 1:
+		var mi: int = next.month
 		var tips := {5: " Zaczyna się sezon wakacyjny – lotniska plażowe pękają w szwach!", 11: " Święta – więcej podróży do miast i w góry.", 0: " Sezon narciarski w pełni.", 9: " Po wakacjach ruch turystyczny słabnie."}
 		var tip: String = " Szczyt przedświąteczny w cargo!" if mode == "cargo" and mi >= 10 else tips.get(mi, "")
 		news("📅 Nowy miesiąc: %s.%s" % [Data.MONTHS[mi], tip])
-	if day % (bal.days_per_month * 12) == 0: Rivals.year_end(World.year(s.t - 10))
+	if next.doy == 0: Rivals.year_end(World.year(s.t - 10))
 	if s.cash < 0: news("⚠️ Ujemne saldo! Weź kredyt lub sprzedaj samolot.", "bad")
 	day_passed.emit(day)
 	emit_change()

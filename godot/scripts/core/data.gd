@@ -16,6 +16,9 @@ const CATERING := ["Brak", "Standard", "Premium"]
 const SKILL_NAMES := {"earn": "Zarobki", "speed": "Szybkość", "service": "Obsługa pasażera"}
 const CAPITAL_CATS := ["zakupy", "sprzedaż", "kredyt", "admin"]
 const MONTHS := ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"]
+## Dopełniacz i skróty do dat ("15 marca", "15 mar")
+const MONTHS_GEN := ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"]
+const MONTHS_SHORT := ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"]
 const MONTH_ICON := ["❄️", "❄️", "🌱", "🌷", "🌸", "☀️", "🏖️", "🏖️", "🍂", "🍁", "🌧️", "🎄"]
 const FIRST := ["Jan", "Anna", "Piotr", "Katarzyna", "Michał", "Magdalena", "Tomasz", "Agnieszka", "Paweł", "Joanna", "Krzysztof", "Ewa", "Marek", "Zofia", "Kacper", "Julia", "Jakub", "Natalia", "Adam", "Oliwia", "James", "Emma", "Lucas", "Sofia", "Hans", "Lena", "Marco", "Giulia", "Kenji", "Yuki", "Omar", "Layla", "Carlos", "Elena"]
 const LAST := ["Nowak", "Kowalski", "Wiśniewski", "Wójcik", "Kamiński", "Lewandowski", "Zieliński", "Szymański", "Woźniak", "Dąbrowski", "Mazur", "Krawczyk", "Smith", "Müller", "Rossi", "García", "Dubois", "Tanaka", "Novák", "Johansson", "Silva", "O'Brien", "Kim", "Haddad"]

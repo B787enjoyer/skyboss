@@ -87,6 +87,10 @@ func go_back() -> void:
 		toggle_console()
 	elif modal_layer.get_child_count() > 0:
 		modal_layer.get_child(modal_layer.get_child_count() - 1).close()
+	elif current and current.has_method("is_game_screen") and current.more_sheet.visible:
+		current._close_more()
+	elif current and current.has_method("is_game_screen") and current.tab != "map":
+		current.open_tab("map")
 	elif current and current.has_method("is_game_screen"):
 		confirm("Wyjść do menu głównego? Gra zostanie zapisana.", exit_to_menu, "Wyjdź")
 	elif current and current.scene_file_path == SETUP.resource_path:

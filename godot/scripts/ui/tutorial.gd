@@ -113,7 +113,7 @@ func _target_control(c: Dictionary) -> Control:
 	if t == "": return null
 	if t.begins_with("tab:"):
 		for b in screen.nav.get_children():
-			if b.get_meta("tab") == t.substr(4): return b
+			if b.get_meta("tab") == t.substr(4): return b if b.visible else screen.more_btn
 	match t:
 		"topbar": return screen.get_node("%HBox")
 		"speeds": return screen.speeds

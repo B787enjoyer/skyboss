@@ -18,8 +18,9 @@ extends Resource
 @export var speeds: PackedInt32Array = [0, 1, 2]
 @export var turnaround_min: float = 40
 @export var taxi_min: float = 20
-## Miesiąc gry = tyle dni (rok = 12 miesięcy)
-@export var days_per_month: int = 5
+## Długości miesięcy w dniach gry (prawdziwy kalendarz; rok = suma, czyli 365 dni).
+## Możesz skrócić wszystkie, np. do 5, jeśli wolisz szybsze pory roku.
+@export var month_days: PackedInt32Array = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
 @export_group("Paliwo i bilety")
 @export var fuel_base: float = 0.85
