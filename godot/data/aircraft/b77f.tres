@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b77f"
+name = "Boeing 777F"
+maker = "Boeing"
+type = "cargo"
+cap = 102.0
+range_km = 9070.0
+speed = 905.0
+burn = 7.8
+price = 352000000.0
+crew = 2
+comfort = 4
+maint = 5000.0
+shape = "wide"
+starter = false
+description = "Najdalej latający dwusilnikowy towarowiec (2009). Przewozi ponad 100 ton przez Pacyfik bez międzylądowania."
+pros = PackedStringArray("Ponad 100 t na 9000 km", "Dwa silniki – tańszy niż 747", "Kręgosłup cargo dalekiego zasięgu")

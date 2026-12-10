@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "atr72f"
+name = "ATR 72-600F"
+maker = "ATR"
+type = "cargo"
+cap = 9.0
+range_km = 1500.0
+speed = 510.0
+burn = 1.45
+price = 28000000.0
+crew = 2
+comfort = 2
+maint = 800.0
+shape = "turboprop"
+starter = true
+description = "Fabrycznie nowy towarowy ATR (2020, pierwszy klient FedEx) z dużymi drzwiami ładunkowymi. Mieści palety i kontenery."
+pros = PackedStringArray("Najtańszy transport regionalny na tonę", "Duże drzwi cargo", "Krótkie pasy nie są problemem")

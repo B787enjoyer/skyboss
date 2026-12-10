@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b78x"
+name = "Boeing 787-10 Dreamliner"
+maker = "Boeing"
+type = "pax"
+cap = 336.0
+range_km = 11910.0
+speed = 903.0
+burn = 6.3
+price = 338000000.0
+crew = 2
+comfort = 5
+maint = 4200.0
+shape = "wide"
+starter = false
+description = "Najdłuższy Dreamliner (2018), budowany wyłącznie w Charleston. Mniejszy zasięg, ale najniższy koszt na fotel w rodzinie 787."
+pros = PackedStringArray("Najwięcej miejsc wśród 787", "Świetny na zatłoczone trasy do 12 000 km", "Komfort 787")

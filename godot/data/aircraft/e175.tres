@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "e175"
+name = "Embraer E175"
+maker = "Embraer"
+type = "pax"
+cap = 78.0
+range_km = 3700.0
+speed = 830.0
+burn = 2.5
+price = 46000000.0
+crew = 2
+comfort = 3
+maint = 1300.0
+shape = "rj"
+starter = false
+description = "Brazylijski odrzutowiec regionalny z 2004 r. Kabina „double bubble” bez środkowego fotela – 2+2. Podstawa floty regionalnej w USA i ważny samolot w LOT."
+pros = PackedStringArray("Odrzutowiec – szybki i wygodny", "Brak środkowego miejsca", "Dobry zasięg")

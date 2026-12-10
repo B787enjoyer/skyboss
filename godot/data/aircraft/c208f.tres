@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "c208f"
+name = "Cessna 208B Super Cargomaster"
+maker = "Cessna"
+type = "cargo"
+cap = 1.5
+range_km = 1700.0
+speed = 340.0
+burn = 0.55
+price = 2800000.0
+crew = 1
+comfort = 1
+maint = 180.0
+shape = "single"
+starter = true
+description = "Towarowa Caravan z podkadłubowym zasobnikiem na bagaż. FedEx eksploatuje ich setki do rozwożenia paczek z dużych hubów do małych miast."
+pros = PackedStringArray("Najtańszy start w cargo", "1 pilot", "Doleci tam, gdzie nie doleci nikt inny")

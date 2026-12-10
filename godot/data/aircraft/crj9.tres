@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "crj9"
+name = "Bombardier CRJ900"
+maker = "Bombardier"
+type = "pax"
+cap = 90.0
+range_km = 2950.0
+speed = 830.0
+burn = 2.6
+price = 46000000.0
+crew = 2
+comfort = 2
+maint = 1300.0
+shape = "rj"
+starter = false
+description = "Rozwinięcie biznesowego Challengera z silnikami przy ogonie. Pierwszy lot w 2001 r.; program przejęło Mitsubishi, produkcję zakończono w 2020 r."
+pros = PackedStringArray("Więcej miejsc niż E175", "Silniki z tyłu = ciszej w przedniej kabinie", "Szybki")

@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/img/icon.svg" id="2_icon"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Center" type="CenterContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panel" type="PanelContainer" parent="Scroll/Center"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Scroll/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Logo" type="TextureRect" parent="Scroll/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+texture = ExtResource("2_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Title"
+theme_override_font_sizes/font_size = 34
+text = "SkyBoss"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Symulator linii lotniczej"
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"Primary"
+text = "▶  Kontynuuj"
+
+[node name="NewGame" type="Button" parent="Scroll/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "✈  Nowa gra"
+
+[node name="Code" type="Button" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+text = "📥  Wczytaj z kodu zapisu"
+
+[node name="SlotsTitle" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Zapisane gry"
+
+[node name="Slots" type="VBoxContainer" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Sep" type="HSeparator" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="AccountBox" type="VBoxContainer" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Sep2" type="HSeparator" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Bottom" type="HBoxContainer" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Version" type="Label" parent="Scroll/Center/Panel/VBox/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "Wersja"
+
+[node name="Quit" type="Button" parent="Scroll/Center/Panel/VBox/Bottom"]
+layout_mode = 2
+text = "Wyjdź"
+
+[connection signal="pressed" from="Scroll/Center/Panel/VBox/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Scroll/Center/Panel/VBox/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Scroll/Center/Panel/VBox/Code" to="." method="_on_code_pressed"]
+[connection signal="pressed" from="Scroll/Center/Panel/VBox/Bottom/Quit" to="." method="_on_quit_pressed"]

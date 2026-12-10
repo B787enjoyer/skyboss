@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b779"
+name = "Boeing 777-9"
+maker = "Boeing"
+type = "pax"
+cap = 426.0
+range_km = 13500.0
+speed = 905.0
+burn = 7.7
+price = 442000000.0
+crew = 2
+comfort = 5
+maint = 5200.0
+shape = "wide"
+starter = false
+description = "Najnowszy i największy dwusilnikowiec świata. Ma składane końcówki skrzydeł, żeby zmieścić się przy standardowych bramkach."
+pros = PackedStringArray("Największy dwusilnikowiec", "Kompozytowe skrzydło – niskie spalanie", "Następca A380 i 747")

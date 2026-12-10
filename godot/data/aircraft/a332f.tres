@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "a332f"
+name = "Airbus A330-200F"
+maker = "Airbus"
+type = "cargo"
+cap = 65.0
+range_km = 7400.0
+speed = 870.0
+burn = 5.8
+price = 240000000.0
+crew = 2
+comfort = 4
+maint = 3800.0
+shape = "wide"
+starter = false
+description = "Towarowe A330 (2010). Charakterystyczny „garb” pod nosem wyrównuje pokład ładunkowy, bo A330 normalnie stoi z nosem w dół."
+pros = PackedStringArray("Elastyczność: dużo ton lub daleko", "Niższe koszty niż starsze widebody", "Dobry na trasy międzykontynentalne")

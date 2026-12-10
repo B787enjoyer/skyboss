@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "atr42"
+name = "ATR 42-600"
+maker = "ATR"
+type = "pax"
+cap = 48.0
+range_km = 1300.0
+speed = 556.0
+burn = 1.1
+price = 18000000.0
+crew = 2
+comfort = 2
+maint = 650.0
+shape = "turboprop"
+starter = true
+description = "Francusko-włoski turbośmigłowiec, pierwszy lot w 1984 r. Wersja -600 ma nowoczesny „szklany” kokpit. Świetny na krótkie trasy z małym popytem."
+pros = PackedStringArray("Bardzo oszczędny", "Dobre obłożenie na małych trasach", "Lata z krótkich pasów")

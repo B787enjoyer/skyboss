@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "a223"
+name = "Airbus A220-300"
+maker = "Airbus"
+type = "pax"
+cap = 140.0
+range_km = 6300.0
+speed = 830.0
+burn = 2.6
+price = 91000000.0
+crew = 2
+comfort = 4
+maint = 1700.0
+shape = "narrow"
+starter = false
+description = "Zaprojektowany przez Bombardiera jako CSeries (2013), przejęty przez Airbusa w 2018 r. Duże okna, szerokie fotele i nowoczesne silniki – pasażerowie go uwielbiają."
+pros = PackedStringArray("Bardzo wysoki komfort", "Zasięg aż 6300 km", "Niskie spalanie")

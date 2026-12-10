@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b738f"
+name = "Boeing 737-800BCF"
+maker = "Boeing"
+type = "cargo"
+cap = 23.0
+range_km = 3700.0
+speed = 840.0
+burn = 3.0
+price = 30000000.0
+crew = 2
+comfort = 3
+maint = 2000.0
+shape = "narrow"
+starter = false
+description = "Przerobiony z pasażerskiego 737-800 (Boeing Converted Freighter, od 2018 r.). Popularny wśród przewoźników e-commerce, np. Amazon Air."
+pros = PackedStringArray("Odrzutowiec cargo za rozsądne pieniądze", "Szybki", "Duża siatka serwisowa")

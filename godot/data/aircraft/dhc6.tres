@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "dhc6"
+name = "DHC-6 Twin Otter 400"
+maker = "De Havilland Canada"
+type = "pax"
+cap = 19.0
+range_km = 1480.0
+speed = 337.0
+burn = 0.9
+price = 7000000.0
+crew = 2
+comfort = 1
+maint = 320.0
+shape = "twinprop"
+starter = true
+description = "Kanadyjski pracuś z 1965 r., wznowiony jako seria 400 w 2008 r. Startuje z krótkich, nawet szutrowych pasów – lata na Malediwach, w Arktyce i w Himalajach."
+pros = PackedStringArray("Dwa silniki = większe bezpieczeństwo", "Tani w eksploatacji", "Dobry do budowania pierwszej siatki")

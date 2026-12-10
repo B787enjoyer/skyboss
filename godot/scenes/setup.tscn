@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/setup.gd" id="1_setup"]
+
+[node name="Setup" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_setup")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Center" type="CenterContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="PanelContainer" parent="Scroll/Center"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Scroll/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "✈ Załóż swoją linię lotniczą"
+
+[node name="NazwaliniiLabel" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Nazwa linii"
+
+[node name="AirlineName" type="LineEdit" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "np. Bałtyk Air"
+max_length = 28
+
+[node name="Kodlinii(2–3litery)Label" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Kod linii (2–3 litery)"
+
+[node name="AirlineCode" type="LineEdit" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "np. BA"
+max_length = 3
+
+[node name="RodzajprzewozówLabel" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Rodzaj przewozów"
+
+[node name="Mode" type="OptionButton" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="KrajLabel" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Kraj"
+
+[node name="Country" type="OptionButton" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Baza(lotniskomacierzyste)Label" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Baza (lotnisko macierzyste)"
+
+[node name="Home" type="OptionButton" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LogoLabel" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Logo"
+
+[node name="Logos" type="HFlowContainer" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="KolorprzewodniLabel" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Kolor przewodni"
+
+[node name="Colors" type="HFlowContainer" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PierwszysamolotLabel" type="Label" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Pierwszy samolot"
+
+[node name="Planes" type="VBoxContainer" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Lease" type="CheckBox" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Leasing zamiast kupna (mała kaucja, opłata dzienna)"
+
+[node name="HireCrew" type="CheckBox" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Zatrudnij od razu załogę (piloci, załoga kabinowa, mechanik)"
+
+[node name="Summary" type="Label" parent="Scroll/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Scroll/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="Scroll/Center/Panel/VBox/Buttons"]
+layout_mode = 2
+text = "← Wróć"
+
+[node name="Spacer" type="Control" parent="Scroll/Center/Panel/VBox/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Start" type="Button" parent="Scroll/Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+theme_type_variation = &"Primary"
+text = "Startujemy! ✈"
+
+[connection signal="item_selected" from="Scroll/Center/Panel/VBox/Mode" to="." method="_on_mode_selected"]
+[connection signal="item_selected" from="Scroll/Center/Panel/VBox/Country" to="." method="_on_country_selected"]
+[connection signal="item_selected" from="Scroll/Center/Panel/VBox/Home" to="." method="_on_home_selected"]
+[connection signal="pressed" from="Scroll/Center/Panel/VBox/Buttons/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Scroll/Center/Panel/VBox/Buttons/Start" to="." method="_on_start_pressed"]

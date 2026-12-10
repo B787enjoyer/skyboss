@@ -1,0 +1,314 @@
+{
+ "PL": {
+  "name": "Polska",
+  "region": "Europa"
+ },
+ "DE": {
+  "name": "Niemcy",
+  "region": "Europa"
+ },
+ "GB": {
+  "name": "Wielka Brytania",
+  "region": "Europa"
+ },
+ "FR": {
+  "name": "Francja",
+  "region": "Europa"
+ },
+ "ES": {
+  "name": "Hiszpania",
+  "region": "Europa"
+ },
+ "IT": {
+  "name": "Włochy",
+  "region": "Europa"
+ },
+ "NL": {
+  "name": "Holandia",
+  "region": "Europa"
+ },
+ "BE": {
+  "name": "Belgia",
+  "region": "Europa"
+ },
+ "CH": {
+  "name": "Szwajcaria",
+  "region": "Europa"
+ },
+ "AT": {
+  "name": "Austria",
+  "region": "Europa"
+ },
+ "CZ": {
+  "name": "Czechy",
+  "region": "Europa"
+ },
+ "SK": {
+  "name": "Słowacja",
+  "region": "Europa"
+ },
+ "HU": {
+  "name": "Węgry",
+  "region": "Europa"
+ },
+ "RO": {
+  "name": "Rumunia",
+  "region": "Europa"
+ },
+ "BG": {
+  "name": "Bułgaria",
+  "region": "Europa"
+ },
+ "GR": {
+  "name": "Grecja",
+  "region": "Europa"
+ },
+ "PT": {
+  "name": "Portugalia",
+  "region": "Europa"
+ },
+ "IE": {
+  "name": "Irlandia",
+  "region": "Europa"
+ },
+ "DK": {
+  "name": "Dania",
+  "region": "Europa"
+ },
+ "SE": {
+  "name": "Szwecja",
+  "region": "Europa"
+ },
+ "NO": {
+  "name": "Norwegia",
+  "region": "Europa"
+ },
+ "FI": {
+  "name": "Finlandia",
+  "region": "Europa"
+ },
+ "IS": {
+  "name": "Islandia",
+  "region": "Europa"
+ },
+ "LT": {
+  "name": "Litwa",
+  "region": "Europa"
+ },
+ "LV": {
+  "name": "Łotwa",
+  "region": "Europa"
+ },
+ "EE": {
+  "name": "Estonia",
+  "region": "Europa"
+ },
+ "UA": {
+  "name": "Ukraina",
+  "region": "Europa"
+ },
+ "HR": {
+  "name": "Chorwacja",
+  "region": "Europa"
+ },
+ "RS": {
+  "name": "Serbia",
+  "region": "Europa"
+ },
+ "TR": {
+  "name": "Turcja",
+  "region": "Europa"
+ },
+ "CY": {
+  "name": "Cypr",
+  "region": "Europa"
+ },
+ "MT": {
+  "name": "Malta",
+  "region": "Europa"
+ },
+ "LU": {
+  "name": "Luksemburg",
+  "region": "Europa"
+ },
+ "GE": {
+  "name": "Gruzja",
+  "region": "Azja"
+ },
+ "US": {
+  "name": "Stany Zjednoczone",
+  "region": "Ameryka Płn."
+ },
+ "CA": {
+  "name": "Kanada",
+  "region": "Ameryka Płn."
+ },
+ "MX": {
+  "name": "Meksyk",
+  "region": "Ameryka Płn."
+ },
+ "CU": {
+  "name": "Kuba",
+  "region": "Ameryka Płn."
+ },
+ "DO": {
+  "name": "Dominikana",
+  "region": "Ameryka Płn."
+ },
+ "PA": {
+  "name": "Panama",
+  "region": "Ameryka Płn."
+ },
+ "BR": {
+  "name": "Brazylia",
+  "region": "Ameryka Płd."
+ },
+ "AR": {
+  "name": "Argentyna",
+  "region": "Ameryka Płd."
+ },
+ "CL": {
+  "name": "Chile",
+  "region": "Ameryka Płd."
+ },
+ "CO": {
+  "name": "Kolumbia",
+  "region": "Ameryka Płd."
+ },
+ "PE": {
+  "name": "Peru",
+  "region": "Ameryka Płd."
+ },
+ "AE": {
+  "name": "Zjedn. Emiraty Arabskie",
+  "region": "Bliski Wschód"
+ },
+ "QA": {
+  "name": "Katar",
+  "region": "Bliski Wschód"
+ },
+ "SA": {
+  "name": "Arabia Saudyjska",
+  "region": "Bliski Wschód"
+ },
+ "IL": {
+  "name": "Izrael",
+  "region": "Bliski Wschód"
+ },
+ "JO": {
+  "name": "Jordania",
+  "region": "Bliski Wschód"
+ },
+ "EG": {
+  "name": "Egipt",
+  "region": "Afryka"
+ },
+ "MA": {
+  "name": "Maroko",
+  "region": "Afryka"
+ },
+ "TN": {
+  "name": "Tunezja",
+  "region": "Afryka"
+ },
+ "ZA": {
+  "name": "RPA",
+  "region": "Afryka"
+ },
+ "KE": {
+  "name": "Kenia",
+  "region": "Afryka"
+ },
+ "ET": {
+  "name": "Etiopia",
+  "region": "Afryka"
+ },
+ "NG": {
+  "name": "Nigeria",
+  "region": "Afryka"
+ },
+ "TZ": {
+  "name": "Tanzania",
+  "region": "Afryka"
+ },
+ "MU": {
+  "name": "Mauritius",
+  "region": "Afryka"
+ },
+ "CN": {
+  "name": "Chiny",
+  "region": "Azja"
+ },
+ "JP": {
+  "name": "Japonia",
+  "region": "Azja"
+ },
+ "KR": {
+  "name": "Korea Płd.",
+  "region": "Azja"
+ },
+ "IN": {
+  "name": "Indie",
+  "region": "Azja"
+ },
+ "TH": {
+  "name": "Tajlandia",
+  "region": "Azja"
+ },
+ "SG": {
+  "name": "Singapur",
+  "region": "Azja"
+ },
+ "MY": {
+  "name": "Malezja",
+  "region": "Azja"
+ },
+ "ID": {
+  "name": "Indonezja",
+  "region": "Azja"
+ },
+ "VN": {
+  "name": "Wietnam",
+  "region": "Azja"
+ },
+ "PH": {
+  "name": "Filipiny",
+  "region": "Azja"
+ },
+ "HK": {
+  "name": "Hongkong",
+  "region": "Azja"
+ },
+ "TW": {
+  "name": "Tajwan",
+  "region": "Azja"
+ },
+ "MV": {
+  "name": "Malediwy",
+  "region": "Azja"
+ },
+ "LK": {
+  "name": "Sri Lanka",
+  "region": "Azja"
+ },
+ "KZ": {
+  "name": "Kazachstan",
+  "region": "Azja"
+ },
+ "UZ": {
+  "name": "Uzbekistan",
+  "region": "Azja"
+ },
+ "AU": {
+  "name": "Australia",
+  "region": "Oceania"
+ },
+ "NZ": {
+  "name": "Nowa Zelandia",
+  "region": "Oceania"
+ },
+ "FJ": {
+  "name": "Fidżi",
+  "region": "Oceania"
+ }
+}

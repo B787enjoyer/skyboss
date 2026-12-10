@@ -1,0 +1,135 @@
+extends Control
+## Główna scena: przełącza ekrany (menu, zakładanie linii, gra), liczy czas gry,
+## autozapis, komunikaty (toasty), okienka i konsolę.
+
+const MENU := preload("res://scenes/menu.tscn")
+const SETUP := preload("res://scenes/setup.tscn")
+const GAME_SCREEN := preload("res://scenes/game_screen.tscn")
+const MODAL := preload("res://scenes/ui/modal.tscn")
+
+## Co ile sekund realnego czasu zapisywać grę
+@export var autosave_seconds := 30.0
+
+@onready var screen_host: Control = %ScreenHost
+@onready var toasts: VBoxContainer = %Toasts
+@onready var console: Control = %Console
+@onready var modal_layer: Control = %ModalLayer
+
+var current: Node
+var _autosave_t := 0.0
+
+func _ready() -> void:
+	Game.toast.connect(show_toast)
+	Game.day_passed.connect(func(_d): Save.autosave())
+	get_tree().set_auto_accept_quit(false)
+	get_window().size_changed.connect(_fit_window)
+	_fit_window()
+	show_menu()
+
+## Telefon w pionie: węższy obszar roboczy (480 px), żeby napisy były czytelne
+func _fit_window() -> void:
+	var w := get_window()
+	var portrait := w.size.y > w.size.x
+	var target := Vector2i(480, 800) if portrait else Vector2i(1280, 720)
+	if w.content_scale_size != target: w.content_scale_size = target
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		Save.autosave()
+		get_tree().quit()
+	elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		Save.autosave()
+		if Cloud.pending: Cloud.flush()
+
+func _process(delta: float) -> void:
+	if Game.has_game() and current and current.has_method("is_game_screen") and not paused_by_modal():
+		var sp: float = Game.s.speed
+		if sp > 0: Game.advance(minf(delta, 0.25) * Data.bal.game_min_per_sec * sp)
+		_autosave_t += delta
+		if _autosave_t >= autosave_seconds:
+			_autosave_t = 0
+			Save.autosave()
+
+func paused_by_modal() -> bool:
+	for c in modal_layer.get_children():
+		if c.get("pauses_game"): return true
+	return false
+
+func _set_screen(n: Node) -> void:
+	if current: current.queue_free()
+	current = n
+	screen_host.add_child(n)
+
+func show_menu() -> void:
+	_set_screen(MENU.instantiate())
+
+func show_setup() -> void:
+	_set_screen(SETUP.instantiate())
+
+func start_game() -> void:
+	_set_screen(GAME_SCREEN.instantiate())
+	Game.game_started.emit()
+	Game.emit_change()
+
+func exit_to_menu() -> void:
+	Save.autosave()
+	Cloud.flush()
+	Game.close_game()
+	close_all_modals()
+	show_menu()
+
+# ---------------------------------------------------------------- toasty
+func show_toast(msg: String, kind := "info") -> void:
+	var p := PanelContainer.new()
+	p.theme_type_variation = "Card"
+	var l := Label.new()
+	l.text = msg
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 280
+	if kind == "good": l.theme_type_variation = "Good"
+	elif kind == "bad": l.theme_type_variation = "Bad"
+	p.add_child(l)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toasts.add_child(p)
+	while toasts.get_child_count() > 4: toasts.get_child(0).queue_free()
+	var tw := p.create_tween()
+	tw.tween_interval(3.5)
+	tw.tween_property(p, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(p.queue_free)
+
+# ---------------------------------------------------------------- okienka
+## Pokazuje okienko z tytułem i zawartością. Zwraca węzeł okienka (ma metodę close()).
+func show_modal(title: String, content: Control, pauses := false, width := 520.0) -> Node:
+	var m := MODAL.instantiate()
+	modal_layer.add_child(m)
+	m.setup(title, content, width)
+	m.pauses_game = pauses
+	return m
+
+func close_all_modals() -> void:
+	for c in modal_layer.get_children(): c.queue_free()
+
+func confirm(text: String, on_yes: Callable, yes_text := "Tak") -> void:
+	var box := Ui.vbox([Ui.label(text, "", true)])
+	var m: Node
+	var row := Ui.hbox([Ui.spacer(), Ui.button("Anuluj", func(): m.close()), Ui.button(yes_text, func():
+		m.close()
+		on_yes.call(), "Primary")])
+	box.add_child(row)
+	m = show_modal("Potwierdź", box, false, 420)
+
+func toggle_console() -> void:
+	console.visible = not console.visible
+	if console.visible: console.focus_input()
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode == KEY_QUOTELEFT or e.keycode == KEY_F2:
+			toggle_console()
+			get_viewport().set_input_as_handled()
+		elif e.keycode == KEY_ESCAPE and modal_layer.get_child_count() > 0:
+			modal_layer.get_child(modal_layer.get_child_count() - 1).close()
+			get_viewport().set_input_as_handled()
+		elif e.keycode == KEY_SPACE and Game.has_game() and current and current.has_method("is_game_screen"):
+			current.toggle_pause()
+			get_viewport().set_input_as_handled()

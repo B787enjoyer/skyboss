@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b789"
+name = "Boeing 787-9 Dreamliner"
+maker = "Boeing"
+type = "pax"
+cap = 296.0
+range_km = 14010.0
+speed = 903.0
+burn = 5.8
+price = 292000000.0
+crew = 2
+comfort = 5
+maint = 3900.0
+shape = "wide"
+starter = false
+description = "Najpopularniejsza wersja Dreamlinera (2014): dłuższa o 6 m i z większym zasięgiem. Wykonuje jedne z najdłuższych lotów świata, np. Perth–Londyn."
+pros = PackedStringArray("Najlepszy balans pojemności i zasięgu", "Najwyższy komfort", "Oszczędny jak na swoją wielkość")
