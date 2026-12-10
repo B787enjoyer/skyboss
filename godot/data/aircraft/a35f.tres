@@ -20,3 +20,19 @@ shape = "wide"
 starter = false
 description = "Najnowszy duży towarowiec Airbusa, zaprojektowany pod nowe normy emisji CO₂. Ma największe w branży drzwi ładunkowe."
 pros = PackedStringArray("Najoszczędniejszy duży towarowiec", "Ogromne drzwi cargo", "Przyszłościowy (normy emisji)")
+length_m = 70.8
+span_m = 64.75
+diameter_m = 5.96
+look = {
+"ratio": 11.6,
+"nose": "a350",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.15,
+"winglet": "a350",
+"wingletH": 0.55,
+"finH": 1.55,
+"tailLen": 0.19,
+"gear": 4.0,
+"engColor": true
+}

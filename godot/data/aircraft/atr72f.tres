@@ -20,3 +20,18 @@ shape = "turboprop"
 starter = true
 description = "Fabrycznie nowy towarowy ATR (2020, pierwszy klient FedEx) z dużymi drzwiami ładunkowymi. Mieści palety i kontenery."
 pros = PackedStringArray("Najtańszy transport regionalny na tonę", "Duże drzwi cargo", "Krótkie pasy nie są problemem")
+length_m = 27.2
+span_m = 27.1
+diameter_m = 2.6
+look = {
+"ratio": 10.4,
+"nose": "prop",
+"wing": "high",
+"eng": "prop",
+"tail": "T",
+"finH": 1.8,
+"tailLen": 0.2,
+"chord": 0.1,
+"wingPos": 0.4,
+"mainGearPos": 0.5
+}

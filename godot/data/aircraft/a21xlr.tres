@@ -20,3 +20,16 @@ shape = "narrow"
 starter = false
 description = "Wersja Xtra Long Range z dodatkowym zbiornikiem w kadłubie (w służbie od 2024 r.). Otwiera trasy przez Atlantyk wąskokadłubowcem."
 pros = PackedStringArray("Przelot przez Atlantyk wąskim kadłubem", "Niskie ryzyko na „cienkich” trasach dalekiego zasięgu", "Wysoki komfort")
+length_m = 44.5
+span_m = 35.8
+diameter_m = 3.95
+look = {
+"ratio": 10.7,
+"nose": "airbus",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.05,
+"winglet": "sharklet",
+"finH": 1.8,
+"tailLen": 0.19
+}

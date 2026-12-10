@@ -20,3 +20,20 @@ shape = "single"
 starter = true
 description = "Legendarny „terenowy” jednosilnikowiec. Pierwsza Caravan oblatana w 1982 r., od tamtej pory zbudowano ponad 3000 egzemplarzy. Lata wszędzie: od Alaski po wyspy Pacyfiku."
 pros = PackedStringArray("Najtańszy w zakupie i utrzymaniu", "Wystarczy 1 pilot", "Idealny na krótkie trasy do małych lotnisk")
+length_m = 11.5
+span_m = 15.9
+diameter_m = 1.6
+look = {
+"ratio": 7.6,
+"nose": "single",
+"wing": "high",
+"strut": true,
+"eng": "single",
+"fixed": true,
+"pants": false,
+"finH": 1.5,
+"tailLen": 0.25,
+"chord": 0.17,
+"wingPos": 0.33,
+"mainGearPos": 0.45
+}

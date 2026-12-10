@@ -64,6 +64,19 @@ func _ready() -> void:
 	await shot("08_admin")
 	main.close_all_modals()
 	main.toggle_console()
+	for mid in ["b789", "atr72", "a388", "crj9", "c208"]: Game.buy_aircraft(mid, false, true)
+	GameDialogs.hangar()
+	await get_tree().create_timer(0.5).timeout
+	await shot("13_hangar")
+	var hv: Node = main.modal_layer.get_child(main.modal_layer.get_child_count() - 1)
+	for i in range(1, Game.s.fleet.size()):
+		hv.step(1)
+		await get_tree().create_timer(0.3).timeout
+		await shot("13_hangar_%d_%s" % [i, Game.s.fleet[hv.idx].model])
+	hv.cam.pitch = 1.2
+	hv.cam.distance = 160
+	await shot("13_hangar_top")
+	main.close_all_modals()
 	Events.force("volcano")
 	Events.force("summit")
 	await get_tree().create_timer(0.8).timeout

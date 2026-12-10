@@ -20,3 +20,18 @@ shape = "wide"
 starter = false
 description = "Najnowszy i największy dwusilnikowiec świata. Ma składane końcówki skrzydeł, żeby zmieścić się przy standardowych bramkach."
 pros = PackedStringArray("Największy dwusilnikowiec", "Kompozytowe skrzydło – niskie spalanie", "Następca A380 i 747")
+length_m = 76.7
+span_m = 71.8
+diameter_m = 6.2
+look = {
+"ratio": 12.3,
+"nose": "boeing",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.35,
+"winglet": "fin",
+"finH": 1.45,
+"tailLen": 0.18,
+"gear": 6.0,
+"dihedral": 0.4
+}

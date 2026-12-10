@@ -20,3 +20,17 @@ shape = "wide"
 starter = false
 description = "Najdalej latający dwusilnikowy towarowiec (2009). Przewozi ponad 100 ton przez Pacyfik bez międzylądowania."
 pros = PackedStringArray("Ponad 100 t na 9000 km", "Dwa silniki – tańszy niż 747", "Kręgosłup cargo dalekiego zasięgu")
+length_m = 63.7
+span_m = 64.8
+diameter_m = 6.2
+look = {
+"ratio": 10.3,
+"nose": "boeing",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.3,
+"winglet": "raked",
+"finH": 1.5,
+"tailLen": 0.2,
+"gear": 6.0
+}

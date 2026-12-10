@@ -122,6 +122,18 @@ static func _export_file() -> void:
 	dlg.popup_centered_ratio(0.7)
 
 # ---------------------------------------------------------------- lotnisko
+## Hangar 3D z flotą (na wybranym samolocie albo na ostatnio oglądanym)
+static func hangar(ac_id := "") -> void:
+	var main := _main()
+	if Game.s.fleet.is_empty():
+		main.show_toast("Nie masz jeszcze samolotów – kup pierwszy na Rynku.", "bad")
+		return
+	for c in main.modal_layer.get_children():
+		if c.has_method("open_at"): c.queue_free()
+	var v: Control = load("res://scenes/3d/hangar_view.tscn").instantiate()
+	if ac_id != "": v.open_at(ac_id)
+	main.modal_layer.add_child(v)
+
 static func airport(screen: Node, iata: String) -> void:
 	var main := _main()
 	var a: Dictionary = Data.AP[iata]
@@ -193,7 +205,10 @@ static func aircraft(screen: Node, ac: Dictionary) -> void:
 	pic.use_airline(s.airline)
 	pic.set_model(md)
 	box.add_child(pic)
-	box.add_child(Ui.label("%s · %s%s" % [md.name, md.maker, " · leasing" if ac.leased else ""], "Muted", true))
+	box.add_child(Ui.hbox([Ui.label("%s · %s%s" % [md.name, md.maker, " · leasing" if ac.leased else ""], "Muted"), Ui.spacer(),
+		Ui.button("✈ Zobacz w 3D", func():
+			m.close()
+			hangar(ac.id))]))
 	box.add_child(Ui.label(status_text(ac), "", true))
 	box.add_child(Ui.hbox([Ui.label("Stan techniczny: %d%%" % roundi(ac.condition)), Ui.bar(ac.condition, 100, Ui.cond_color(ac.condition))]))
 	var st: Dictionary = ac.stats

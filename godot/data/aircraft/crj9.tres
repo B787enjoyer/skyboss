@@ -20,3 +20,17 @@ shape = "rj"
 starter = false
 description = "Rozwinięcie biznesowego Challengera z silnikami przy ogonie. Pierwszy lot w 2001 r.; program przejęło Mitsubishi, produkcję zakończono w 2020 r."
 pros = PackedStringArray("Więcej miejsc niż E175", "Silniki z tyłu = ciszej w przedniej kabinie", "Szybki")
+length_m = 36.2
+span_m = 24.9
+diameter_m = 2.7
+look = {
+"ratio": 13.4,
+"nose": "boeing",
+"wing": "low",
+"eng": "rear",
+"tail": "T",
+"winglet": "blended",
+"finH": 2.0,
+"tailLen": 0.2,
+"chord": 0.12
+}

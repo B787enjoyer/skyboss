@@ -20,3 +20,19 @@ shape = "wide"
 starter = false
 description = "Odpowiedź Airbusa na 787 (w służbie od 2015 r.). Charakterystyczna czarna „maska szopa” wokół okien kokpitu i zakrzywione końcówki skrzydeł."
 pros = PackedStringArray("Zasięg 15 000 km", "Bardzo cicha i szeroka kabina", "Niskie spalanie")
+length_m = 66.8
+span_m = 64.75
+diameter_m = 5.96
+look = {
+"ratio": 11.0,
+"nose": "a350",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.15,
+"winglet": "a350",
+"wingletH": 0.55,
+"finH": 1.6,
+"tailLen": 0.19,
+"gear": 4.0,
+"engColor": true
+}

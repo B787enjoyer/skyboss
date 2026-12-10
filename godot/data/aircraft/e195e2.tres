@@ -20,3 +20,17 @@ shape = "rj"
 starter = false
 description = "Nowa generacja E-Jetów (2019) z nowym skrzydłem i silnikami GTF. Najcichszy i najoszczędniejszy jednoprzejściowiec w swojej klasie."
 pros = PackedStringArray("Rewelacyjne spalanie na fotel", "Wysoki komfort", "Duży zasięg")
+length_m = 41.5
+span_m = 35.1
+diameter_m = 3.0
+look = {
+"ratio": 13.8,
+"nose": "airbus",
+"wing": "low",
+"eng": "fan",
+"engSize": 0.95,
+"winglet": "raked",
+"finH": 2.0,
+"tailLen": 0.18,
+"chord": 0.14
+}

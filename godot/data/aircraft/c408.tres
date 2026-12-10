@@ -20,3 +20,19 @@ shape = "twinprop"
 starter = true
 description = "Nowy (2022) dwusilnikowy „pudełkowy” towarowiec zamówiony przez FedEx. Mieści trzy standardowe kontenery LD3."
 pros = PackedStringArray("Kontenery LD3 – szybki załadunek", "Nowoczesny i niezawodny", "Dobry krok po Caravan")
+length_m = 16.7
+span_m = 22.0
+diameter_m = 2.0
+look = {
+"ratio": 8.4,
+"nose": "prop",
+"wing": "high",
+"strut": true,
+"eng": "prop",
+"fixed": true,
+"finH": 1.5,
+"tailLen": 0.22,
+"chord": 0.13,
+"wingPos": 0.36,
+"mainGearPos": 0.45
+}

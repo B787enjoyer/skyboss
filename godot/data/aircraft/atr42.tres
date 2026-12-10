@@ -20,3 +20,18 @@ shape = "turboprop"
 starter = true
 description = "Francusko-włoski turbośmigłowiec, pierwszy lot w 1984 r. Wersja -600 ma nowoczesny „szklany” kokpit. Świetny na krótkie trasy z małym popytem."
 pros = PackedStringArray("Bardzo oszczędny", "Dobre obłożenie na małych trasach", "Lata z krótkich pasów")
+length_m = 22.7
+span_m = 24.6
+diameter_m = 2.6
+look = {
+"ratio": 8.8,
+"nose": "prop",
+"wing": "high",
+"eng": "prop",
+"tail": "T",
+"finH": 1.8,
+"tailLen": 0.22,
+"chord": 0.11,
+"wingPos": 0.38,
+"mainGearPos": 0.5
+}

@@ -33,6 +33,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "👨‍✈️ Auto-przydział pilotów"
 
+[node name="HangarBtn" type="Button" parent="Content/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "🛩 Hangar 3D"
+
 [node name="List" type="VBoxContainer" parent="Content"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -40,3 +45,4 @@ theme_override_constants/separation = 8
 
 [connection signal="pressed" from="Content/Toolbar/BuyBtn" to="." method="_on_buybtn_pressed"]
 [connection signal="pressed" from="Content/Toolbar/AutoBtn" to="." method="_on_autobtn_pressed"]
+[connection signal="pressed" from="Content/Toolbar/HangarBtn" to="." method="_on_hangarbtn_pressed"]

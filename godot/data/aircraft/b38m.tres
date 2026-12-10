@@ -20,3 +20,17 @@ shape = "narrow"
 starter = false
 description = "Czwarta generacja 737 – samolotu latającego od 1967 r. Silniki LEAP-1B z „ząbkowanymi” dyszami i charakterystyczne rozdwojone winglety. Kręgosłup flot Ryanaira i Southwest."
 pros = PackedStringArray("Ogromny zasięg dla wąskokadłubowca", "Niskie koszty serwisu", "Duża pojemność")
+length_m = 39.5
+span_m = 35.9
+diameter_m = 3.76
+look = {
+"ratio": 9.9,
+"nose": "b737",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.0,
+"chevron": true,
+"winglet": "split",
+"finH": 1.8,
+"tailLen": 0.22
+}

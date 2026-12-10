@@ -20,3 +20,16 @@ shape = "rj"
 starter = false
 description = "Brazylijski odrzutowiec regionalny z 2004 r. Kabina „double bubble” bez środkowego fotela – 2+2. Podstawa floty regionalnej w USA i ważny samolot w LOT."
 pros = PackedStringArray("Odrzutowiec – szybki i wygodny", "Brak środkowego miejsca", "Dobry zasięg")
+length_m = 31.7
+span_m = 26.0
+diameter_m = 3.0
+look = {
+"ratio": 10.5,
+"nose": "airbus",
+"wing": "low",
+"eng": "fan",
+"engSize": 0.85,
+"winglet": "blended",
+"finH": 1.8,
+"tailLen": 0.2
+}

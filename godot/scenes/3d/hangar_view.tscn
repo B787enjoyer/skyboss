@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/hangar_view.gd" id="1_view"]
+[ext_resource type="PackedScene" path="res://scenes/3d/hangar_building.tscn" id="2_building"]
+[ext_resource type="Script" path="res://scripts/3d/orbit_camera.gd" id="3_cam"]
+
+[node name="HangarView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_view")
+
+[node name="View" type="SubViewportContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="View"]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="View/SubViewport"]
+unique_name_in_owner = true
+
+[node name="Building" parent="View/SubViewport/World" instance=ExtResource("2_building")]
+unique_name_in_owner = true
+
+[node name="PlaneSpot" type="Node3D" parent="View/SubViewport/World"]
+unique_name_in_owner = true
+
+[node name="Workers" type="Node3D" parent="View/SubViewport/World"]
+unique_name_in_owner = true
+
+[node name="Camera" type="Camera3D" parent="View/SubViewport/World"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 20, 60)
+fov = 55.0
+near = 0.2
+far = 1500.0
+script = ExtResource("3_cam")
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+grow_horizontal = 2
+theme_type_variation = &"TopBar"
+
+[node name="Row" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="TopBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hangar"
+text_overrun_behavior = 3
+
+[node name="Close" type="Button" parent="TopBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "✕ Zamknij"
+
+[node name="Bottom" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Card" type="PanelContainer" parent="Bottom"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Card"
+
+[node name="Row" type="HBoxContainer" parent="Bottom/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Prev" type="Button" parent="Bottom/Card/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+text = "◀"
+
+[node name="Info" type="VBoxContainer" parent="Bottom/Card/Row"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Head" type="HBoxContainer" parent="Bottom/Card/Row/Info"]
+layout_mode = 2
+
+[node name="Reg" type="Label" parent="Bottom/Card/Row/Info/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "SP-ABC"
+
+[node name="Model" type="Label" parent="Bottom/Card/Row/Info/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "Model"
+text_overrun_behavior = 3
+
+[node name="Info" type="Label" parent="Bottom/Card/Row/Info"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "status"
+autowrap_mode = 3
+
+[node name="Buttons" type="HFlowContainer" parent="Bottom/Card/Row/Info"]
+layout_mode = 2
+
+[node name="Paint" type="Button" parent="Bottom/Card/Row/Info/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "🎨 Malowanie"
+
+[node name="Details" type="Button" parent="Bottom/Card/Row/Info/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "🔧 Serwis i kabina…"
+
+[node name="Engines" type="CheckBox" parent="Bottom/Card/Row/Info/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Silniki na próbie"
+
+[node name="Next" type="Button" parent="Bottom/Card/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+text = "▶"

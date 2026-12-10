@@ -20,3 +20,21 @@ shape = "jumbo"
 starter = false
 description = "Największy samolot pasażerski świata z dwoma pełnymi pokładami na całej długości (w służbie od 2007 r.). Produkcję zakończono w 2021 r., ale wciąż jest gwiazdą Emirates."
 pros = PackedStringArray("Najwięcej pasażerów na jednym locie", "Ikona prestiżu – pasażerowie premium go kochają", "Idealny do zatłoczonych hubów")
+length_m = 72.7
+span_m = 79.8
+diameter_m = 7.14
+look = {
+"ratio": 8.6,
+"nose": "airbus",
+"wing": "low",
+"eng": "fan",
+"engN": 2.0,
+"engSize": 0.95,
+"rows": 2.0,
+"winglet": "fence",
+"finH": 1.35,
+"tailLen": 0.22,
+"gear": 6.0,
+"bodyGear": true,
+"chord": 0.2
+}

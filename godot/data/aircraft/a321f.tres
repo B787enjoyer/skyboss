@@ -20,3 +20,16 @@ shape = "narrow"
 starter = false
 description = "Konwersja A321 na wersję towarową (Passenger-to-Freighter, 2020). Jako jedyny wąskokadłubowiec zabiera kontenery także do dolnego luku."
 pros = PackedStringArray("Największa ładowność wśród wąskich", "Kontenery na obu pokładach", "Oszczędny")
+length_m = 44.5
+span_m = 35.8
+diameter_m = 3.95
+look = {
+"ratio": 10.7,
+"nose": "airbus",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.0,
+"winglet": "fence",
+"finH": 1.8,
+"tailLen": 0.19
+}

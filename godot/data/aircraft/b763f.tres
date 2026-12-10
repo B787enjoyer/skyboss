@@ -20,3 +20,17 @@ shape = "wide"
 starter = false
 description = "Fabryczny towarowy 767 (od 1995 r.), wciąż produkowany dzięki zamówieniom FedEx i UPS. Średni szerokokadłubowiec do sieci ekspresowych."
 pros = PackedStringArray("Sprawdzony w sieciach ekspresowych", "Dobra ładowność", "Długa produkcja = łatwy serwis")
+length_m = 54.9
+span_m = 47.6
+diameter_m = 5.03
+look = {
+"ratio": 11.0,
+"nose": "boeing",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.15,
+"winglet": "blended",
+"finH": 1.7,
+"tailLen": 0.2,
+"gear": 4.0
+}
