@@ -20,3 +20,20 @@ shape = "twinprop"
 starter = true
 description = "Kanadyjski pracuś z 1965 r., wznowiony jako seria 400 w 2008 r. Startuje z krótkich, nawet szutrowych pasów – lata na Malediwach, w Arktyce i w Himalajach."
 pros = PackedStringArray("Dwa silniki = większe bezpieczeństwo", "Tani w eksploatacji", "Dobry do budowania pierwszej siatki")
+length_m = 15.8
+span_m = 19.8
+diameter_m = 1.75
+look = {
+"ratio": 9.5,
+"nose": "prop",
+"wing": "high",
+"strut": true,
+"eng": "prop",
+"longNac": true,
+"fixed": true,
+"finH": 1.6,
+"tailLen": 0.22,
+"chord": 0.14,
+"wingPos": 0.3,
+"mainGearPos": 0.4
+}

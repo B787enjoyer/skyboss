@@ -26,6 +26,7 @@ const TABS := [
 var tab := "map"
 var phone := false
 var panel: GamePanel
+var tutorial: Control
 var _refresh_t := 0.0
 var _need_refresh := false
 
@@ -59,6 +60,21 @@ func _ready() -> void:
 	open_tab("map")
 	_update_top()
 	if Game.s.news.size() > 0: ticker.text = Game.s.news[0].msg
+	tutorial = load("res://scenes/ui/tutorial.tscn").instantiate()
+	tutorial.screen = self
+	add_child(tutorial)
+	tutorial.resume.call_deferred()
+
+func ask_tutorial() -> void:
+	var main := get_tree().current_scene
+	var box := Ui.vbox([Ui.label("Chcesz, żebym przeprowadził Cię krok po kroku przez pierwsze minuty gry?", "", true)])
+	var m: Node
+	box.add_child(Ui.hbox([Ui.spacer(), Ui.button("Nie, dzięki", func():
+		m.close()
+		Game.s.tutorial = {"done": true}), Ui.button("Tak, pokaż!", func():
+		m.close()
+		tutorial.start(), "Primary")]))
+	m = main.show_modal("🎓 Samouczek", box, true, 440)
 
 func _process(delta: float) -> void:
 	_refresh_t += delta

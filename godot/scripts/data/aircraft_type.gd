@@ -37,6 +37,13 @@ extends Resource
 @export var model_3d: PackedScene
 ## Opcjonalny obrazek (widok z boku) do list w UI
 @export var picture: Texture2D
+## Prawdziwe wymiary w metrach (dla modelu 3D budowanego z kodu)
+@export var length_m: float = 0.0
+@export var span_m: float = 0.0
+@export var diameter_m: float = 0.0
+## Szczegóły kształtu modelu 3D z kodu (nos, skrzydło, silniki, statecznik...).
+## Te same klucze co w wersji web (ratio, nose, wing, eng, engN, engSize, tail, winglet, gear, finH, tailLen...)
+@export var look: Dictionary = {}
 
 func is_wide() -> bool:
 	return shape == "wide" or shape == "jumbo"

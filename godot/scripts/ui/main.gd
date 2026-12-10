@@ -6,6 +6,7 @@ const MENU := preload("res://scenes/menu.tscn")
 const SETUP := preload("res://scenes/setup.tscn")
 const GAME_SCREEN := preload("res://scenes/game_screen.tscn")
 const MODAL := preload("res://scenes/ui/modal.tscn")
+const NEWSPAPER := preload("res://scenes/ui/newspaper.tscn")
 
 ## Co ile sekund realnego czasu zapisywać grę
 @export var autosave_seconds := 30.0
@@ -17,10 +18,17 @@ const MODAL := preload("res://scenes/ui/modal.tscn")
 
 var current: Node
 var _autosave_t := 0.0
+var newspaper: Control
+var _speed_before_paper := 1
 
 func _ready() -> void:
 	Game.toast.connect(show_toast)
 	Game.day_passed.connect(func(_d): Save.autosave())
+	newspaper = NEWSPAPER.instantiate()
+	add_child(newspaper)
+	move_child(newspaper, modal_layer.get_index() + 1)
+	newspaper.finished.connect(func(): if Game.has_game(): Game.s.speed = _speed_before_paper)
+	Events.paper.connect(_on_paper)
 	get_tree().set_auto_accept_quit(false)
 	get_window().size_changed.connect(_fit_window)
 	_fit_window()
@@ -50,7 +58,13 @@ func _process(delta: float) -> void:
 			_autosave_t = 0
 			Save.autosave()
 
+func _on_paper(p: Dictionary) -> void:
+	if not newspaper.visible: _speed_before_paper = maxi(1, int(Game.s.speed))
+	Game.s.speed = 0
+	newspaper.show_paper(p)
+
 func paused_by_modal() -> bool:
+	if newspaper and newspaper.visible: return true
 	for c in modal_layer.get_children():
 		if c.get("pauses_game"): return true
 	return false
@@ -76,6 +90,8 @@ func exit_to_menu() -> void:
 	Cloud.flush()
 	Game.close_game()
 	close_all_modals()
+	newspaper.queue.clear()
+	newspaper.visible = false
 	show_menu()
 
 # ---------------------------------------------------------------- toasty

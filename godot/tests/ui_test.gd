@@ -29,6 +29,13 @@ func _ready() -> void:
 	st._on_start_pressed()
 	await get_tree().process_frame
 	var gs: Node = main.current
+	await shot("02b_tutorial_ask")
+	main.close_all_modals()
+	gs.tutorial.start()
+	gs.tutorial._next()
+	await get_tree().create_timer(0.3).timeout
+	await shot("02c_tutorial_step")
+	gs.tutorial.stop()
 	Game.create_route("WAW", "GDN")
 	Game.create_route("WAW", "CDG")
 	Game.assign_route(Game.s.fleet[0], Game.s.routes[0])
@@ -49,11 +56,35 @@ func _ready() -> void:
 	gs._on_menu_pressed()
 	await shot("07_menu_airline")
 	main.close_all_modals()
+	GameDialogs.repaint(gs)
+	await shot("07b_livery")
+	main.close_all_modals()
 	main.toggle_console()
 	main.console._run("/admin123")
 	await shot("08_admin")
 	main.close_all_modals()
 	main.toggle_console()
+	for mid in ["b789", "atr72", "a388", "crj9", "c208"]: Game.buy_aircraft(mid, false, true)
+	GameDialogs.hangar()
+	await get_tree().create_timer(0.5).timeout
+	await shot("13_hangar")
+	var hv: Node = main.modal_layer.get_child(main.modal_layer.get_child_count() - 1)
+	for i in range(1, Game.s.fleet.size()):
+		hv.step(1)
+		await get_tree().create_timer(0.3).timeout
+		await shot("13_hangar_%d_%s" % [i, Game.s.fleet[hv.idx].model])
+	hv.cam.pitch = 1.2
+	hv.cam.distance = 160
+	await shot("13_hangar_top")
+	main.close_all_modals()
+	Events.force("volcano")
+	Events.force("summit")
+	await get_tree().create_timer(0.8).timeout
+	await shot("12_paper")
+	main.newspaper._on_next_pressed()
+	await get_tree().create_timer(0.8).timeout
+	main.newspaper._on_next_pressed()
+	assert(Game.s.speed > 0)
 	get_window().size = Vector2i(420, 860)
 	await get_tree().process_frame
 	gs.open_tab("fleet")

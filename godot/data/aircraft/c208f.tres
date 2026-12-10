@@ -20,3 +20,21 @@ shape = "single"
 starter = true
 description = "Towarowa Caravan z podkadłubowym zasobnikiem na bagaż. FedEx eksploatuje ich setki do rozwożenia paczek z dużych hubów do małych miast."
 pros = PackedStringArray("Najtańszy start w cargo", "1 pilot", "Doleci tam, gdzie nie doleci nikt inny")
+length_m = 12.7
+span_m = 15.9
+diameter_m = 1.6
+look = {
+"ratio": 7.6,
+"nose": "single",
+"wing": "high",
+"strut": true,
+"eng": "single",
+"fixed": true,
+"pants": false,
+"finH": 1.5,
+"tailLen": 0.25,
+"chord": 0.17,
+"wingPos": 0.33,
+"mainGearPos": 0.45,
+"pod": true
+}

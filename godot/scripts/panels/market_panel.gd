@@ -30,6 +30,12 @@ func _card(m: AircraftType) -> Control:
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		head.add_child(tr)
+	else:
+		var ps := PlaneSide.new()
+		ps.custom_minimum_size = Vector2(140, 58)
+		ps.use_airline(Game.s.airline)
+		ps.set_model(m)
+		head.add_child(ps)
 	head.add_child(Ui.vbox([Ui.label(m.name, "Big"), Ui.label(m.maker + (" · pierwszy samolot" if m.starter else ""), "Muted")]))
 	head.add_child(Ui.spacer())
 	head.add_child(Ui.label(U.money(m.price), "Gold"))

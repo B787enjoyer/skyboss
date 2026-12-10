@@ -20,3 +20,20 @@ shape = "wide"
 starter = false
 description = "Pierwszy pasażerski odrzutowiec z kadłubem z kompozytów, w służbie od 2011 r. Większe okna z elektrochromatycznym przyciemnianiem, wyższa wilgotność i niższe „ciśnienie wysokości” w kabinie."
 pros = PackedStringArray("Otwiera długie trasy z mniejszym popytem", "Pasażerowie przylatują mniej zmęczeni", "20% mniej paliwa niż starsze samoloty")
+length_m = 56.7
+span_m = 60.1
+diameter_m = 5.77
+look = {
+"ratio": 9.6,
+"nose": "b787",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.2,
+"chevron": true,
+"winglet": "raked",
+"finH": 1.7,
+"tailLen": 0.22,
+"gear": 4.0,
+"dihedral": 0.45,
+"engColor": true
+}

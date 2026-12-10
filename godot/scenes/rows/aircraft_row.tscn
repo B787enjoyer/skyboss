@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/rows/aircraft_row.gd" id="1_r"]
+[ext_resource type="Script" path="res://scripts/ui/plane_side.gd" id="2_ps"]
 
 [node name="AircraftRow" type="PanelContainer"]
 theme_type_variation = &"Card"
@@ -9,6 +10,14 @@ script = ExtResource("1_r")
 [node name="HBox" type="HBoxContainer" parent="."]
 layout_mode = 2
 theme_override_constants/separation = 10
+
+[node name="Pic" type="Control" parent="HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 46)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_ps")
 
 [node name="Info" type="VBoxContainer" parent="HBox"]
 layout_mode = 2

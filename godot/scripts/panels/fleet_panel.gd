@@ -25,3 +25,6 @@ func _on_buybtn_pressed() -> void:
 
 func _on_autobtn_pressed() -> void:
 	Game.auto_assign()
+
+func _on_hangarbtn_pressed() -> void:
+	GameDialogs.hangar()

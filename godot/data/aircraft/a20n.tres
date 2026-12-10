@@ -20,3 +20,16 @@ shape = "narrow"
 starter = false
 description = "Nowa wersja silnikowa (neo = New Engine Option) najpopularniejszej rodziny samolotów Airbusa, w służbie od 2016 r. Rozpoznasz go po sharkletach na końcach skrzydeł."
 pros = PackedStringArray("Złoty standard linii średniego zasięgu", "15–20% mniej paliwa niż poprzednik", "Pasuje na niemal każde lotnisko")
+length_m = 37.6
+span_m = 35.8
+diameter_m = 3.95
+look = {
+"ratio": 9.1,
+"nose": "airbus",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.05,
+"winglet": "sharklet",
+"finH": 1.75,
+"tailLen": 0.22
+}

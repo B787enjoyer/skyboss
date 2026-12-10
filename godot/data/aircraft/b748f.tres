@@ -20,3 +20,22 @@ shape = "jumbo"
 starter = false
 description = "Ostatni „Jumbo Jet”. Nos podnosi się do góry, żeby załadować długie ładunki od przodu. Ostatni egzemplarz opuścił fabrykę w 2023 r."
 pros = PackedStringArray("Największa ładowność w grze", "Ładowanie przez otwierany nos", "Legenda lotnictwa")
+length_m = 76.3
+span_m = 68.4
+diameter_m = 6.5
+look = {
+"ratio": 11.7,
+"nose": "boeing",
+"deck2": 0.3,
+"wing": "low",
+"eng": "fan",
+"engN": 2.0,
+"engSize": 0.9,
+"chevron": true,
+"winglet": "raked",
+"finH": 1.6,
+"tailLen": 0.18,
+"gear": 4.0,
+"bodyGear": true,
+"chord": 0.18
+}

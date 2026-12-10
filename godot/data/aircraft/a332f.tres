@@ -20,3 +20,18 @@ shape = "wide"
 starter = false
 description = "Towarowe A330 (2010). Charakterystyczny „garb” pod nosem wyrównuje pokład ładunkowy, bo A330 normalnie stoi z nosem w dół."
 pros = PackedStringArray("Elastyczność: dużo ton lub daleko", "Niższe koszty niż starsze widebody", "Dobry na trasy międzykontynentalne")
+length_m = 58.8
+span_m = 60.3
+diameter_m = 5.64
+look = {
+"ratio": 10.5,
+"nose": "airbus",
+"noseBulge": true,
+"wing": "low",
+"eng": "fan",
+"engSize": 1.15,
+"winglet": "fin",
+"finH": 1.65,
+"tailLen": 0.2,
+"gear": 4.0
+}

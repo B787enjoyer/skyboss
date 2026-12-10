@@ -24,13 +24,19 @@ Ten folder to projekt gry SkyBoss w silniku **Godot 4.7**. Wersja przeglądarkow
 | `theme/skyboss_theme.tres` | Kolory i wygląd przycisków/paneli | Ty |
 | `scripts/core/` | Logika gry: ekonomia, loty, AI, zapisy, konto w chmurze | Claude |
 | `scripts/ui/`, `scripts/panels/` | Kod ekranów | Claude |
-| `tests/` | Testy (`sim_test.tscn` – symulacja, `ui_test.tscn` – zrzuty ekranu) | Claude |
+| `scenes/3d/` | Hangar 3D (`hangar_building.tscn` – budynek do edycji, `hangar_view.tscn` – widok) | Ty + Claude |
+| `tests/` | Testy (`sim_test.tscn` – symulacja, `ui_test.tscn` i `hangar_test.tscn` – zrzuty ekranu) | Claude |
 
 ## Najczęstsze zmiany bez kodu
 
 - **Balans**: kliknij dwa razy `data/balance.tres` → zmieniaj liczby w Inspectorze → Ctrl+S.
 - **Nowy samolot**: prawy klik na plik w `data/aircraft/` → *Duplicate…* → zmień `id` (musi być unikalne) i resztę pól.
 - **Model 3D samolotu**: wrzuć `.glb` do `assets/models/`, potem w pliku samolotu ustaw pole *Model 3d*.
+  W Blenderze: nos w stronę osi **+X**, 1 jednostka = 1 metr, koła na wysokości 0. Gra sama postawi model na podłodze hangaru.
+  Bez własnego modelu gra buduje samolot z kodu (pola *Length m*, *Span m*, *Diameter m* i *Look* w pliku samolotu).
+- **Hangar 3D**: `scenes/3d/hangar_building.tscn` – budynek, światła, szafki, ciągnik, pachołki. Możesz przesuwać,
+  usuwać i dodawać elementy. Nazwy `Tug`, `Platform`, `Cart`, `Cones`, `Walls/Banner`, `Roof` są używane przez kod – nie zmieniaj ich.
+  (Scenę wygenerował `tools/make_hangar.gd`; ponowne uruchomienie tego skryptu nadpisze Twoje zmiany.)
 - **Obrazek samolotu w Rynku**: ustaw pole *Picture* w pliku samolotu.
 - **Kolory mapy**: otwórz `scenes/game_screen.tscn`, zaznacz węzeł `Map` i zmieniaj kolory w Inspectorze.
 - **Wygląd przycisków**: otwórz `theme/skyboss_theme.tres`.
@@ -49,6 +55,5 @@ Ten folder to projekt gry SkyBoss w silniku **Godot 4.7**. Wersja przeglądarkow
 
 ## Co jeszcze nie jest przeniesione z wersji web
 
-- Pełna lista 24 wydarzeń z gazetą „Kurier Lotniczy” (na razie prostsze wydarzenia).
-- Hangar 3D i rozbudowa hubu w 3D, edytor malowania samolotów, samouczek.
+- Rozbudowa hubu w 3D (na razie rozbudowa z listy w oknie lotniska).
 - Eksport na Androida (APK) i do przeglądarki z Godota.

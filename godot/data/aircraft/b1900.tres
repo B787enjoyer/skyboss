@@ -20,3 +20,17 @@ shape = "twinprop"
 starter = true
 description = "Najpopularniejszy 19-miejscowy samolot regionalny w historii. Wersja D (1991) ma wyższą kabinę, w której można stanąć. Produkcję zakończono w 2002 r., ale wciąż lata wiele egzemplarzy."
 pros = PackedStringArray("Szybszy niż inne małe samoloty", "Duży zasięg jak na swoją klasę", "Niska cena na rynku wtórnym")
+length_m = 17.6
+span_m = 17.7
+diameter_m = 1.75
+look = {
+"ratio": 10.0,
+"nose": "prop",
+"wing": "low",
+"eng": "prop",
+"tail": "T",
+"finH": 1.9,
+"tailLen": 0.22,
+"chord": 0.13,
+"dihedral": 0.15
+}

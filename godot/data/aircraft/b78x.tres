@@ -20,3 +20,20 @@ shape = "wide"
 starter = false
 description = "Najdłuższy Dreamliner (2018), budowany wyłącznie w Charleston. Mniejszy zasięg, ale najniższy koszt na fotel w rodzinie 787."
 pros = PackedStringArray("Najwięcej miejsc wśród 787", "Świetny na zatłoczone trasy do 12 000 km", "Komfort 787")
+length_m = 68.3
+span_m = 60.1
+diameter_m = 5.77
+look = {
+"ratio": 11.8,
+"nose": "b787",
+"wing": "low",
+"eng": "fan",
+"engSize": 1.1,
+"chevron": true,
+"winglet": "raked",
+"finH": 1.55,
+"tailLen": 0.18,
+"gear": 4.0,
+"dihedral": 0.45,
+"engColor": true
+}

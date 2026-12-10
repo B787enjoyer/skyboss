@@ -588,6 +588,15 @@ func rename(new_name: String, code: String) -> bool:
 	emit_change()
 	return true
 
+func unlock_palette() -> bool:
+	if s.unlocks.get("palette", false): return true
+	if not spend("zakupy", bal.palette_unlock, "Pełna paleta kolorów"): return false
+	s.unlocks.palette = true
+	say("🔓 Odblokowano pełną paletę kolorów!", "good")
+	Sfx.play("levelup")
+	emit_change()
+	return true
+
 func sell_aircraft(ac: Dictionary) -> void:
 	if ac.status == "flying":
 		say("Samolot jest w powietrzu – poczekaj aż wyląduje.", "bad")
