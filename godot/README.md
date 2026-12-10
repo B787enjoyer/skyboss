@@ -24,8 +24,9 @@ Ten folder to projekt gry SkyBoss w silniku **Godot 4.7**. Wersja przeglądarkow
 | `theme/skyboss_theme.tres` | Kolory i wygląd przycisków/paneli | Ty |
 | `scripts/core/` | Logika gry: ekonomia, loty, AI, zapisy, konto w chmurze | Claude |
 | `scripts/ui/`, `scripts/panels/` | Kod ekranów | Claude |
-| `scenes/3d/` | Hangar 3D (`hangar_building.tscn` – budynek do edycji, `hangar_view.tscn` – widok) | Ty + Claude |
-| `tests/` | Testy (`sim_test.tscn` – symulacja, `ui_test.tscn` i `hangar_test.tscn` – zrzuty ekranu) | Claude |
+| `scenes/3d/` | Hangar 3D (`hangar_building.tscn` – budynek do edycji, `hangar_view.tscn` – widok) i hub 3D (`hub_view.tscn` – niebo, słońce, kamera) | Ty + Claude |
+| `data/runways.json` | Prawdziwe pasy startowe lotnisk (OurAirports) – nie zmieniamy | Claude |
+| `tests/` | Testy (`sim_test.tscn` – symulacja, `ui_test.tscn`, `hangar_test.tscn`, `hub_test.tscn` – zrzuty ekranu) | Claude |
 
 ## Najczęstsze zmiany bez kodu
 
@@ -55,5 +56,4 @@ Ten folder to projekt gry SkyBoss w silniku **Godot 4.7**. Wersja przeglądarkow
 
 ## Co jeszcze nie jest przeniesione z wersji web
 
-- Rozbudowa hubu w 3D (na razie rozbudowa z listy w oknie lotniska).
 - Eksport na Androida (APK) i do przeglądarki z Godota.

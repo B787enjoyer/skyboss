@@ -79,3 +79,13 @@ func region(cc: String) -> String:
 func logo_texture(id: String) -> Texture2D:
 	var p := "res://assets/logos/%s.svg" % id
 	return load(p) if ResourceLoader.exists(p) else null
+
+var _runways: Dictionary = {}
+## Prawdziwe pasy startowe lotniska (OurAirports): [{x1, y1, x2, y2, w, name}] w metrach od punktu odniesienia (x = wschód, y = północ)
+func runways(iata: String) -> Array:
+	if _runways.is_empty(): _runways = _read_json("res://data/runways.json")
+	var out: Array = []
+	for r in _runways.get(iata, []):
+		out.append({"x1": float(r[0]), "y1": float(r[1]), "x2": float(r[2]), "y2": float(r[3]), "w": maxf(30.0, float(r[4])), "name": str(r[5])})
+	if out.is_empty(): out.append({"x1": -1500.0, "y1": 0.0, "x2": 1500.0, "y2": 0.0, "w": 45.0, "name": "09/27"})
+	return out
