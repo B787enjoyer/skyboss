@@ -29,6 +29,13 @@ func _ready() -> void:
 	st._on_start_pressed()
 	await get_tree().process_frame
 	var gs: Node = main.current
+	await shot("02b_tutorial_ask")
+	main.close_all_modals()
+	gs.tutorial.start()
+	gs.tutorial._next()
+	await get_tree().create_timer(0.3).timeout
+	await shot("02c_tutorial_step")
+	gs.tutorial.stop()
 	Game.create_route("WAW", "GDN")
 	Game.create_route("WAW", "CDG")
 	Game.assign_route(Game.s.fleet[0], Game.s.routes[0])

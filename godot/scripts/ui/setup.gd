@@ -151,3 +151,4 @@ func _on_start_pressed() -> void:
 	Game.s.news = Game.s.news.slice(-1)
 	Save.autosave()
 	get_tree().current_scene.start_game()
+	get_tree().current_scene.current.ask_tutorial()

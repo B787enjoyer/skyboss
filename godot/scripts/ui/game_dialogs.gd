@@ -84,7 +84,9 @@ static func airline_menu(screen: Node) -> void:
 	box.add_child(Ui.hbox([name_e, code_e, Ui.button("Zmień (%s)" % U.money(Data.bal.rebrand_cost), func():
 		if Game.rename(name_e.text, code_e.text): m.close())]))
 	box.add_child(HSeparator.new())
-	box.add_child(Ui.hbox([Ui.button("🖥 Konsola", func():
+	box.add_child(Ui.hbox([Ui.button("🎓 Samouczek", func():
+		m.close()
+		screen.tutorial.start()), Ui.button("🖥 Konsola", func():
 		m.close()
 		main.toggle_console()), Ui.spacer(), Ui.button("🚪 Menu główne", func():
 		main.confirm("Wyjść do menu głównego? Gra zostanie zapisana.", func(): main.exit_to_menu()), "Danger")]))

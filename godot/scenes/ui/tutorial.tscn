@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/tutorial.gd" id="1_tut"]
+
+[sub_resource type="StyleBoxFlat" id="frame_style"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.835, 0.31, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="box_style"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.09, 0.16, 0.26, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.835, 0.31, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 10
+
+[node name="Tutorial" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_tut")
+
+[node name="Frame" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("frame_style")
+
+[node name="Box" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 0
+theme_override_styles/panel = SubResource("box_style")
+
+[node name="VBox" type="VBoxContainer" parent="Box"]
+layout_mode = 2
+
+[node name="Top" type="HBoxContainer" parent="Box/VBox"]
+layout_mode = 2
+
+[node name="StepLabel" type="Label" parent="Box/VBox/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "Samouczek"
+
+[node name="Skip" type="Button" parent="Box/VBox/Top"]
+layout_mode = 2
+flat = true
+text = "Pomiń ✕"
+
+[node name="Text" type="RichTextLabel" parent="Box/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+text = "Tekst"
+
+[node name="Hint" type="Label" parent="Box/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Gold"
+text = "👉 Wykonaj polecenie, a przejdę dalej"
+
+[node name="NextBtn" type="Button" parent="Box/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"Primary"
+text = "Dalej →"
+
+[connection signal="pressed" from="Box/VBox/Top/Skip" to="." method="_on_skip_pressed"]
+[connection signal="pressed" from="Box/VBox/NextBtn" to="." method="_on_next_pressed"]
