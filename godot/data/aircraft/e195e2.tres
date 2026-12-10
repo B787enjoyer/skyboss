@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "e195e2"
+name = "Embraer E195-E2"
+maker = "Embraer"
+type = "pax"
+cap = 132.0
+range_km = 4800.0
+speed = 830.0
+burn = 2.55
+price = 60000000.0
+crew = 2
+comfort = 4
+maint = 1500.0
+shape = "rj"
+starter = false
+description = "Nowa generacja E-Jetów (2019) z nowym skrzydłem i silnikami GTF. Najcichszy i najoszczędniejszy jednoprzejściowiec w swojej klasie."
+pros = PackedStringArray("Rewelacyjne spalanie na fotel", "Wysoki komfort", "Duży zasięg")

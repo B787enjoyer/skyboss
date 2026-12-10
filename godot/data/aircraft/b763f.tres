@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b763f"
+name = "Boeing 767-300ERF"
+maker = "Boeing"
+type = "cargo"
+cap = 52.0
+range_km = 6000.0
+speed = 850.0
+burn = 5.2
+price = 220000000.0
+crew = 2
+comfort = 3
+maint = 3500.0
+shape = "wide"
+starter = false
+description = "Fabryczny towarowy 767 (od 1995 r.), wciąż produkowany dzięki zamówieniom FedEx i UPS. Średni szerokokadłubowiec do sieci ekspresowych."
+pros = PackedStringArray("Sprawdzony w sieciach ekspresowych", "Dobra ładowność", "Długa produkcja = łatwy serwis")

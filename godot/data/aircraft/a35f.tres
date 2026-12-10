@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "a35f"
+name = "Airbus A350F"
+maker = "Airbus"
+type = "cargo"
+cap = 111.0
+range_km = 8700.0
+speed = 905.0
+burn = 7.2
+price = 450000000.0
+crew = 2
+comfort = 5
+maint = 5000.0
+shape = "wide"
+starter = false
+description = "Najnowszy duży towarowiec Airbusa, zaprojektowany pod nowe normy emisji CO₂. Ma największe w branży drzwi ładunkowe."
+pros = PackedStringArray("Najoszczędniejszy duży towarowiec", "Ogromne drzwi cargo", "Przyszłościowy (normy emisji)")

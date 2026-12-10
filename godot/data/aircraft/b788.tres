@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b788"
+name = "Boeing 787-8 Dreamliner"
+maker = "Boeing"
+type = "pax"
+cap = 248.0
+range_km = 13530.0
+speed = 903.0
+burn = 5.4
+price = 248000000.0
+crew = 2
+comfort = 5
+maint = 3600.0
+shape = "wide"
+starter = false
+description = "Pierwszy pasażerski odrzutowiec z kadłubem z kompozytów, w służbie od 2011 r. Większe okna z elektrochromatycznym przyciemnianiem, wyższa wilgotność i niższe „ciśnienie wysokości” w kabinie."
+pros = PackedStringArray("Otwiera długie trasy z mniejszym popytem", "Pasażerowie przylatują mniej zmęczeni", "20% mniej paliwa niż starsze samoloty")

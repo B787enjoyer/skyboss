@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b748f"
+name = "Boeing 747-8F"
+maker = "Boeing"
+type = "cargo"
+cap = 137.0
+range_km = 8130.0
+speed = 908.0
+burn = 10.5
+price = 419000000.0
+crew = 2
+comfort = 4
+maint = 6800.0
+shape = "jumbo"
+starter = false
+description = "Ostatni „Jumbo Jet”. Nos podnosi się do góry, żeby załadować długie ładunki od przodu. Ostatni egzemplarz opuścił fabrykę w 2023 r."
+pros = PackedStringArray("Największa ładowność w grze", "Ładowanie przez otwierany nos", "Legenda lotnictwa")

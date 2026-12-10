@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "a321f"
+name = "Airbus A321P2F"
+maker = "Airbus"
+type = "cargo"
+cap = 28.0
+range_km = 3700.0
+speed = 830.0
+burn = 3.3
+price = 45000000.0
+crew = 2
+comfort = 3
+maint = 2100.0
+shape = "narrow"
+starter = false
+description = "Konwersja A321 na wersję towarową (Passenger-to-Freighter, 2020). Jako jedyny wąskokadłubowiec zabiera kontenery także do dolnego luku."
+pros = PackedStringArray("Największa ładowność wśród wąskich", "Kontenery na obu pokładach", "Oszczędny")

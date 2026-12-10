@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/console.gd" id="1_c"]
+
+[node name="Console" type="PanelContainer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 300.0
+grow_horizontal = 2
+script = ExtResource("1_c")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Head" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBox/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "Konsola  (~ / F2)"
+
+[node name="Close" type="Button" parent="VBox/Head"]
+layout_mode = 2
+text = "✕"
+
+[node name="Log" type="RichTextLabel" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+selection_enabled = true
+
+[node name="InputRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Prompt" type="Label" parent="VBox/InputRow"]
+layout_mode = 2
+text = ">"
+
+[node name="Input" type="LineEdit" parent="VBox/InputRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "wpisz komendę, np. /help"
+
+[connection signal="pressed" from="VBox/Head/Close" to="." method="_on_close_pressed"]

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "a21n"
+name = "Airbus A321neo"
+maker = "Airbus"
+type = "pax"
+cap = 220.0
+range_km = 7400.0
+speed = 833.0
+burn = 3.3
+price = 129000000.0
+crew = 2
+comfort = 3
+maint = 2100.0
+shape = "narrow"
+starter = false
+description = "Najdłuższy członek rodziny A320. Bestseller ostatnich lat – mieści prawie tyle pasażerów co dawne szerokokadłubowce, przy kosztach wąskokadłubowca."
+pros = PackedStringArray("Najwięcej miejsc w klasie", "Najniższy koszt na fotel", "Świetny na zatłoczone trasy")

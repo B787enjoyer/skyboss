@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rows/aircraft_row.gd" id="1_r"]
+
+[node name="AircraftRow" type="PanelContainer"]
+theme_type_variation = &"Card"
+script = ExtResource("1_r")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Info" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Top" type="HBoxContainer" parent="HBox/Info"]
+layout_mode = 2
+
+[node name="Reg" type="Label" parent="HBox/Info/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Big"
+text = "SP-AAA"
+
+[node name="Model" type="Label" parent="HBox/Info/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "Model"
+text_overrun_behavior = 3
+
+[node name="Route" type="Label" parent="HBox/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Trasa"
+
+[node name="Status" type="Label" parent="HBox/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Status"
+autowrap_mode = 3
+
+[node name="Bottom" type="HBoxContainer" parent="HBox/Info"]
+layout_mode = 2
+
+[node name="Condition" type="ProgressBar" parent="HBox/Info/Bottom"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 8)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+show_percentage = false
+
+[node name="Profit" type="Label" parent="HBox/Info/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Zysk"
+horizontal_alignment = 2
+
+[node name="Details" type="Button" parent="HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Szczegóły ›"
+
+[connection signal="pressed" from="HBox/Details" to="." method="_on_details_pressed"]

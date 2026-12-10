@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "atr72"
+name = "ATR 72-600"
+maker = "ATR"
+type = "pax"
+cap = 72.0
+range_km = 1500.0
+speed = 510.0
+burn = 1.45
+price = 26000000.0
+crew = 2
+comfort = 2
+maint = 800.0
+shape = "turboprop"
+starter = true
+description = "Wydłużony ATR 42 i najlepiej sprzedający się turbośmigłowiec regionalny świata (ponad 1500 sztuk). Używają go m.in. LOT, Binter i Azul."
+pros = PackedStringArray("Najniższy koszt na fotel w regionie", "Uniwersalny – pasuje na większość tras krajowych", "Sprawdzony i niezawodny")

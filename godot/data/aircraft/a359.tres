@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "a359"
+name = "Airbus A350-900"
+maker = "Airbus"
+type = "pax"
+cap = 315.0
+range_km = 15000.0
+speed = 903.0
+burn = 6.0
+price = 317000000.0
+crew = 2
+comfort = 5
+maint = 4100.0
+shape = "wide"
+starter = false
+description = "Odpowiedź Airbusa na 787 (w służbie od 2015 r.). Charakterystyczna czarna „maska szopa” wokół okien kokpitu i zakrzywione końcówki skrzydeł."
+pros = PackedStringArray("Zasięg 15 000 km", "Bardzo cicha i szeroka kabina", "Niskie spalanie")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "a21xlr"
+name = "Airbus A321XLR"
+maker = "Airbus"
+type = "pax"
+cap = 200.0
+range_km = 8700.0
+speed = 833.0
+burn = 3.3
+price = 142000000.0
+crew = 2
+comfort = 4
+maint = 2200.0
+shape = "narrow"
+starter = false
+description = "Wersja Xtra Long Range z dodatkowym zbiornikiem w kadłubie (w służbie od 2024 r.). Otwiera trasy przez Atlantyk wąskokadłubowcem."
+pros = PackedStringArray("Przelot przez Atlantyk wąskim kadłubem", "Niskie ryzyko na „cienkich” trasach dalekiego zasięgu", "Wysoki komfort")

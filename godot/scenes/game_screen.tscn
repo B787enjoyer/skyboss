@@ -1,0 +1,225 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_screen.gd" id="1_gs"]
+[ext_resource type="Script" path="res://scripts/ui/world_map.gd" id="2_map"]
+
+[node name="GameScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gs")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TopBar" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+theme_type_variation = &"TopBar"
+
+[node name="HBox" type="HBoxContainer" parent="VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Brand" type="Button" parent="VBox/TopBar/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+flat = true
+tooltip_text = "Twoja linia: zapis, ustawienia, konto"
+
+[node name="BrandRow" type="HBoxContainer" parent="VBox/TopBar/HBox/Brand"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="BrandLogo" type="TextureRect" parent="VBox/TopBar/HBox/Brand/BrandRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BrandText" type="VBoxContainer" parent="VBox/TopBar/HBox/Brand/BrandRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="BrandName" type="Label" parent="VBox/TopBar/HBox/Brand/BrandRow/BrandText"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Big"
+text = "Linia"
+
+[node name="BrandMode" type="Label" parent="VBox/TopBar/HBox/Brand/BrandRow/BrandText"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Pasażerskie"
+
+[node name="CashBox" type="VBoxContainer" parent="VBox/TopBar/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="CashBoxLbl" type="Label" parent="VBox/TopBar/HBox/CashBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Gotówka"
+
+[node name="Cash" type="Label" parent="VBox/TopBar/HBox/CashBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Big"
+text = "-"
+
+[node name="Stats2" type="HBoxContainer" parent="VBox/TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="SatBox" type="VBoxContainer" parent="VBox/TopBar/HBox/Stats2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SatBoxLbl" type="Label" parent="VBox/TopBar/HBox/Stats2/SatBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Zadowolenie"
+
+[node name="Sat" type="Label" parent="VBox/TopBar/HBox/Stats2/SatBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Big"
+text = "-"
+
+[node name="RepBox" type="VBoxContainer" parent="VBox/TopBar/HBox/Stats2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="RepBoxLbl" type="Label" parent="VBox/TopBar/HBox/Stats2/RepBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Reputacja"
+
+[node name="Rep" type="Label" parent="VBox/TopBar/HBox/Stats2/RepBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Big"
+text = "-"
+
+[node name="FuelBox" type="VBoxContainer" parent="VBox/TopBar/HBox/Stats2"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="FuelBoxLbl" type="Label" parent="VBox/TopBar/HBox/Stats2/FuelBox"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Paliwo"
+
+[node name="Fuel" type="Label" parent="VBox/TopBar/HBox/Stats2/FuelBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Big"
+text = "-"
+
+[node name="TimeBox" type="VBoxContainer" parent="VBox/TopBar/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DateLabel" type="Label" parent="VBox/TopBar/HBox/TimeBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Dzień"
+
+[node name="Time" type="Label" parent="VBox/TopBar/HBox/TimeBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Big"
+text = "06:00"
+
+[node name="Spacer" type="Control" parent="VBox/TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Speeds" type="HBoxContainer" parent="VBox/TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MenuBtn" type="Button" parent="VBox/TopBar/HBox"]
+layout_mode = 2
+text = "☰"
+tooltip_text = "Zapis, ustawienia, konto"
+
+[node name="Body" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Map" type="Control" parent="VBox/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_map")
+
+[node name="SidePanel" type="PanelContainer" parent="VBox/Body"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Body/SidePanel"]
+layout_mode = 2
+
+[node name="Head" type="HBoxContainer" parent="VBox/Body/SidePanel/VBox"]
+layout_mode = 2
+
+[node name="PanelTitle" type="Label" parent="VBox/Body/SidePanel/VBox/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Title"
+text = "Panel"
+
+[node name="ClosePanel" type="Button" parent="VBox/Body/SidePanel/VBox/Head"]
+layout_mode = 2
+text = "✕"
+
+[node name="PanelHost" type="MarginContainer" parent="VBox/Body/SidePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TickerBar" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+theme_type_variation = &"TopBar"
+
+[node name="Ticker" type="Label" parent="VBox/TickerBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "📰"
+text_overrun_behavior = 3
+
+[node name="Nav" type="HBoxContainer" parent="VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[connection signal="pressed" from="VBox/TopBar/HBox/Brand" to="." method="_on_brand_pressed"]
+[connection signal="pressed" from="VBox/TopBar/HBox/MenuBtn" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="VBox/Body/SidePanel/VBox/Head/ClosePanel" to="." method="_on_close_panel_pressed"]

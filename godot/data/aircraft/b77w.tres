@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b77w"
+name = "Boeing 777-300ER"
+maker = "Boeing"
+type = "pax"
+cap = 396.0
+range_km = 13650.0
+speed = 905.0
+burn = 7.6
+price = 375000000.0
+crew = 2
+comfort = 4
+maint = 5000.0
+shape = "wide"
+starter = false
+description = "Najpotężniejszy dwusilnikowiec swoich czasów (2004) z największymi silnikami GE90-115B. Rozpoznawalny po sześciokołowych wózkach podwozia."
+pros = PackedStringArray("Ogromna pojemność na długich trasach", "Sprawdzony koń roboczy", "Dwa silniki zamiast czterech")

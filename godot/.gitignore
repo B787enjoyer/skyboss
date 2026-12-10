@@ -1,0 +1,6 @@
+# Godot – pliki generowane lokalnie (nie wysyłamy na GitHuba)
+.godot/
+/android/
+*.tmp
+export_presets.cfg.bak
+/build/

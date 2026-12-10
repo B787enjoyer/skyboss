@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "a388"
+name = "Airbus A380-800"
+maker = "Airbus"
+type = "pax"
+cap = 555.0
+range_km = 14800.0
+speed = 903.0
+burn = 11.5
+price = 445000000.0
+crew = 2
+comfort = 5
+maint = 7500.0
+shape = "jumbo"
+starter = false
+description = "Największy samolot pasażerski świata z dwoma pełnymi pokładami na całej długości (w służbie od 2007 r.). Produkcję zakończono w 2021 r., ale wciąż jest gwiazdą Emirates."
+pros = PackedStringArray("Najwięcej pasażerów na jednym locie", "Ikona prestiżu – pasażerowie premium go kochają", "Idealny do zatłoczonych hubów")

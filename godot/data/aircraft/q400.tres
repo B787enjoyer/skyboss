@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "q400"
+name = "De Havilland Dash 8-400"
+maker = "De Havilland Canada"
+type = "pax"
+cap = 78.0
+range_km = 2040.0
+speed = 667.0
+burn = 1.9
+price = 32000000.0
+crew = 2
+comfort = 3
+maint = 950.0
+shape = "turboprop"
+starter = true
+description = "Najszybszy turbośmigłowiec pasażerski w służbie – przelotowo prawie jak odrzutowiec. Oblatany w 1998 r., rozpoznawalny po wysokim usterzeniu w kształcie T i długich gondolach."
+pros = PackedStringArray("Prędkość bliska odrzutowcom", "Większy zasięg niż ATR", "Wyciszona kabina (system NVS)")

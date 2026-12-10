@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b1900"
+name = "Beechcraft 1900D"
+maker = "Beechcraft"
+type = "pax"
+cap = 19.0
+range_km = 2700.0
+speed = 518.0
+burn = 1.0
+price = 5500000.0
+crew = 2
+comfort = 2
+maint = 350.0
+shape = "twinprop"
+starter = true
+description = "Najpopularniejszy 19-miejscowy samolot regionalny w historii. Wersja D (1991) ma wyższą kabinę, w której można stanąć. Produkcję zakończono w 2002 r., ale wciąż lata wiele egzemplarzy."
+pros = PackedStringArray("Szybszy niż inne małe samoloty", "Duży zasięg jak na swoją klasę", "Niska cena na rynku wtórnym")

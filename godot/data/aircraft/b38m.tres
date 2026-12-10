@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AircraftType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/aircraft_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "b38m"
+name = "Boeing 737 MAX 8"
+maker = "Boeing"
+type = "pax"
+cap = 178.0
+range_km = 6570.0
+speed = 839.0
+burn = 2.95
+price = 122000000.0
+crew = 2
+comfort = 3
+maint = 1900.0
+shape = "narrow"
+starter = false
+description = "Czwarta generacja 737 – samolotu latającego od 1967 r. Silniki LEAP-1B z „ząbkowanymi” dyszami i charakterystyczne rozdwojone winglety. Kręgosłup flot Ryanaira i Southwest."
+pros = PackedStringArray("Ogromny zasięg dla wąskokadłubowca", "Niskie koszty serwisu", "Duża pojemność")
