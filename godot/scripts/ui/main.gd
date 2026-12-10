@@ -139,7 +139,11 @@ func show_toast(msg: String, kind := "info") -> void:
 	p.add_child(l)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toasts.add_child(p)
-	while toasts.get_child_count() > 4: toasts.get_child(0).queue_free()
+	# najstarsze toasty usuwamy od razu (queue_free nie zmienia liczby dzieci w tej samej klatce)
+	while toasts.get_child_count() > 4:
+		var old := toasts.get_child(0)
+		toasts.remove_child(old)
+		old.queue_free()
 	var tw := p.create_tween()
 	tw.tween_interval(3.5)
 	tw.tween_property(p, "modulate:a", 0.0, 0.6)

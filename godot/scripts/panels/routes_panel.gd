@@ -5,6 +5,18 @@ var _from := ""
 var _to := ""
 var _filter := ""
 var _model := ""
+var _sorted_key := ""
+var _sorted: Array = []
+
+## Lotniska posortowane wg odległości od bazy (liczone raz na bazę, nie przy każdym odświeżeniu).
+func _sorted_from(from: String) -> Array:
+	if _sorted_key != from:
+		_sorted = []
+		for a in Data.AP_LIST:
+			if a.iata != from: _sorted.append([Game.dist(from, a.iata), a])
+		_sorted.sort_custom(func(x, y): return x[0] < y[0])
+		_sorted_key = from
+	return _sorted
 
 func refresh() -> void:
 	var L := list()
@@ -25,15 +37,20 @@ func refresh() -> void:
 	search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nb.add_child(search)
 	var opts := OptionButton.new()
+	opts.fit_to_longest_item = false
+	opts.clip_text = true
 	opts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var fill := func(f: String):
 		opts.clear()
 		var fl := f.to_lower()
-		var list_ap := Data.AP_LIST.filter(func(a): return a.iata != _from and (fl == "" or fl in a.city.to_lower() or fl in a.iata.to_lower() or fl in str(a.icao).to_lower() or fl in Data.country_name(a.cc).to_lower()))
-		list_ap.sort_custom(func(x, y): return Game.dist(_from, x.iata) < Game.dist(_from, y.iata))
-		for a in list_ap.slice(0, 120):
-			opts.add_item("%s %s (%s) · %s km" % [U.flag(a.cc), a.city, a.iata, U.num(Game.dist(_from, a.iata))])
+		var n := 0
+		for e in _sorted_from(_from):
+			var a: Dictionary = e[1]
+			if fl != "" and not (fl in a.city.to_lower() or fl in a.iata.to_lower() or fl in str(a.icao).to_lower() or fl in Data.country_name(a.cc).to_lower()): continue
+			opts.add_item("%s %s (%s) · %s km" % [U.flag(a.cc), a.city, a.iata, U.num(e[0])])
 			opts.set_item_metadata(opts.item_count - 1, a.iata)
+			n += 1
+			if n >= 120: break
 		if opts.item_count > 0:
 			var idx := 0
 			for i in opts.item_count:

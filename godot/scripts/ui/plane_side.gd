@@ -37,7 +37,7 @@ func set_model(m: AircraftType) -> void:
 func use_airline(airline: Dictionary) -> void:
 	set_livery(airline.livery)
 	var lg: Dictionary = airline.get("logo", {})
-	if lg.get("type") == "preset": logo = Data.logo_texture(lg.id)
+	logo = Data.airline_logo(lg)
 
 func _get_minimum_size() -> Vector2:
 	return Vector2(120, 50)

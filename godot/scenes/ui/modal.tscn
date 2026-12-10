@@ -55,7 +55,7 @@ text = "✕"
 [node name="Scroll" type="ScrollContainer" parent="Center/Box/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-horizontal_scroll_mode = 0
+horizontal_scroll_mode = 3
 
 [node name="Body" type="VBoxContainer" parent="Center/Box/VBox/Scroll"]
 unique_name_in_owner = true

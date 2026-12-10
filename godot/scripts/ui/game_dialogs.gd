@@ -431,7 +431,7 @@ static func repaint(screen: Node) -> void:
 		Game.news("🎨 Nowe malowanie floty%s!" % ((" (%s)" % U.money(cost)) if cost > 0 else ""), "good")
 		Sfx.play("purchase", 0.6)
 		Game.emit_change()
-		return true, {"mode": Game.mode, "primary": s.airline.color, "cost": cost, "logo": Data.logo_texture(lg.id) if lg.get("type") == "preset" else null,
+		return true, {"mode": Game.mode, "primary": s.airline.color, "cost": cost, "logo": Data.airline_logo(lg),
 		"model": s.fleet[0].model if s.fleet.size() > 0 else "",
 		"unlocked": func(): return s.unlocks.get("palette", false),
 		"on_unlock": func() -> bool: return Game.unlock_palette()})

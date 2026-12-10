@@ -89,3 +89,24 @@ func runways(iata: String) -> Array:
 		out.append({"x1": float(r[0]), "y1": float(r[1]), "x2": float(r[2]), "y2": float(r[3]), "w": maxf(30.0, float(r[4])), "name": str(r[5])})
 	if out.is_empty(): out.append({"x1": -1500.0, "y1": 0.0, "x2": 1500.0, "y2": 0.0, "w": 45.0, "name": "09/27"})
 	return out
+
+var _custom_logo_key := ""
+var _custom_logo: Texture2D
+## Logo linii: gotowe (preset) albo własny obrazek z wersji web (data:image/png;base64,...)
+func airline_logo(logo: Variant) -> Texture2D:
+	if not logo is Dictionary: return null
+	if logo.get("type") == "custom":
+		var data: String = str(logo.get("data", ""))
+		if data == _custom_logo_key: return _custom_logo
+		_custom_logo_key = data
+		_custom_logo = null
+		var comma := data.find(",")
+		if comma < 0: return null
+		var bytes := Marshalls.base64_to_raw(data.substr(comma + 1))
+		var img := Image.new()
+		var err := img.load_png_from_buffer(bytes) if data.begins_with("data:image/png") else img.load_jpg_from_buffer(bytes)
+		if err != OK: return null
+		img.generate_mipmaps()
+		_custom_logo = ImageTexture.create_from_image(img)
+		return _custom_logo
+	return logo_texture(str(logo.get("id", "logo1")))

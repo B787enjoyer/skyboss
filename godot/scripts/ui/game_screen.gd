@@ -29,6 +29,7 @@ var panel: GamePanel
 var tutorial: Control
 var _refresh_t := 0.0
 var _need_refresh := false
+var _panels := {}   # utworzone panele zakładek (id -> GamePanel)
 
 func is_game_screen() -> bool:
 	return true
@@ -40,6 +41,7 @@ func _ready() -> void:
 		b.toggle_mode = true
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_text = true
+		b.focus_mode = Control.FOCUS_NONE  # na telefonie fokus zostawiał podświetlony przycisk po zmianie zakładki
 		b.set_meta("tab", t.id)
 		b.pressed.connect(func(): open_tab(t.id))
 		nav.add_child(b)
@@ -48,6 +50,7 @@ func _ready() -> void:
 		b.text = "⏸" if sp == 0 else "▶" if sp == 1 else "▶▶" if sp == 2 else "x%d" % sp
 		b.toggle_mode = true
 		b.tooltip_text = "Pauza (spacja)" if sp == 0 else "Prędkość x%d" % sp
+		b.focus_mode = Control.FOCUS_NONE
 		b.set_meta("speed", sp)
 		b.pressed.connect(func(): set_speed(sp))
 		speeds.add_child(b)
@@ -64,6 +67,20 @@ func _ready() -> void:
 	tutorial.screen = self
 	add_child(tutorial)
 	tutorial.resume.call_deferred()
+	_prewarm()
+
+## Po starcie po cichu przygotowujemy panele (po jednym na klatkę), żeby pierwsze otwarcie zakładki nie czekało.
+func _prewarm() -> void:
+	for t in TABS:
+		await get_tree().create_timer(0.15).timeout
+		if not is_inside_tree(): return
+		if not t.has("scene") or _panels.has(t.id): continue
+		var p: GamePanel = load(t.scene).instantiate()
+		p.screen = self
+		p.visible = false
+		panel_host.add_child(p)
+		_panels[t.id] = p
+		p.refresh()
 
 func ask_tutorial() -> void:
 	var main := get_tree().current_scene
@@ -79,17 +96,39 @@ func ask_tutorial() -> void:
 func _process(delta: float) -> void:
 	_refresh_t += delta
 	_update_top()
-	if panel and (_need_refresh and _refresh_t > 0.4 or panel.live and _refresh_t > 1.0):
+	if panel == null or _interacting(): return
+	# Gdy czas płynie, gra zmienia się co klatkę – przebudowa panelu co chwilę bardzo spowalniała telefon.
+	# Dlatego: zaraz po kliknięciu (akcja gracza) albo na pauzie – szybko; w trakcie gry – co kilka sekund.
+	var wait := 0.25 if (Game.s.speed == 0 or _clicked) else refresh_interval
+	if _need_refresh and _refresh_t > wait or panel.live and _refresh_t > refresh_interval:
 		_refresh_t = 0
 		_need_refresh = false
+		_clicked = false
 		panel.refresh()
+
+## Jak często (sekundy) odświeżać otwarty panel, gdy czas gry płynie
+@export var refresh_interval := 3.0
+var _clicked := false
+
+func _input(e: InputEvent) -> void:
+	if (e is InputEventMouseButton or e is InputEventScreenTouch) and not e.pressed:
+		_clicked = true
+
+## Nie przebudowujemy panelu, gdy gracz właśnie coś w nim robi (wpisuje, przesuwa suwak, ma otwartą listę)
+func _interacting() -> bool:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): return true
+	var f := get_viewport().gui_get_focus_owner()
+	if f and (f is LineEdit or f is Slider) and panel.is_ancestor_of(f): return true
+	for c in panel.find_children("*", "OptionButton", true, false):
+		if (c as OptionButton).get_popup().visible: return true
+	return false
 
 func _update_top() -> void:
 	var s := Game.s
 	%BrandName.text = s.airline.name
 	%BrandMode.text = ("📦 Cargo" if Game.mode == "cargo" else "🧳 Pasażerskie") + " · " + s.airline.code
 	var logo: Dictionary = s.airline.logo
-	if %BrandLogo.texture == null and logo.get("type") == "preset": %BrandLogo.texture = Data.logo_texture(logo.id)
+	if %BrandLogo.texture == null: %BrandLogo.texture = Data.airline_logo(logo)
 	%Cash.text = U.money(s.cash)
 	%Cash.theme_type_variation = "Bad" if s.cash < 0 else "Big"
 	%Sat.text = "%d%%" % roundi(s.satisfaction)
@@ -114,7 +153,7 @@ func open_tab(id: String) -> void:
 	tab = id
 	for b in nav.get_children(): b.button_pressed = b.get_meta("tab") == id
 	if panel:
-		panel.queue_free()
+		panel.visible = false
 		panel = null
 	var t: Dictionary = {}
 	for x in TABS:
@@ -122,12 +161,19 @@ func open_tab(id: String) -> void:
 	if id == "map" or not t.has("scene"):
 		side.visible = false
 	else:
-		panel = load(t.scene).instantiate()
-		panel.screen = self
-		panel_host.add_child(panel)
+		# Panele tworzymy raz i potem tylko ukrywamy/pokazujemy – przełączanie zakładek jest natychmiastowe.
+		if not _panels.has(id):
+			var p: GamePanel = load(t.scene).instantiate()
+			p.screen = self
+			panel_host.add_child(p)
+			_panels[id] = p
+		panel = _panels[id]
+		panel.visible = true
 		panel_title.text = "%s %s" % [t.icon, t.name]
 		side.visible = true
 		panel.refresh()
+		_need_refresh = false
+		_refresh_t = 0
 	_apply_layout()
 
 func _apply_layout() -> void:

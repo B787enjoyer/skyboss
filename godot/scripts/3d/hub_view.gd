@@ -617,7 +617,7 @@ func _park_planes() -> void:
 	if gates == null: return
 	var slots: Array = gates.get_meta("slots", [])
 	var lg: Dictionary = s.airline.get("logo", {})
-	var logo: Texture2D = Data.logo_texture(lg.id) if lg.get("type") == "preset" else null
+	var logo: Texture2D = Data.airline_logo(lg)
 	var list: Array = []
 	for a: Dictionary in s.fleet:
 		if a.status != "flying" and a.at == iata: list.append({"m": Game.model(a), "liv": s.airline.livery, "logo": logo, "name": s.airline.name})
@@ -648,7 +648,7 @@ func _setup_mover() -> void:
 	var s := Game.s
 	var m: AircraftType = Game.model(s.fleet[0]) if s.fleet.size() > 0 else Data.AC.get("a20n")
 	var lg: Dictionary = s.airline.get("logo", {})
-	var pl := PlaneBuilder.build(m, s.airline.livery, Data.logo_texture(lg.id) if lg.get("type") == "preset" else null, s.airline.name)
+	var pl := PlaneBuilder.build(m, s.airline.livery, Data.airline_logo(lg), s.airline.name)
 	world.add_child(pl)
 	mover = {"pl": pl, "rw": best, "t": -6.0}
 
